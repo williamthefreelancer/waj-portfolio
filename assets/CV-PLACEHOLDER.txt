@@ -1,0 +1,4 @@
+Replace this file with: william-antwine-johnson-cv.pdf
+
+The About section button links to:
+/wp-content/themes/waj-portfolio/assets/william-antwine-johnson-cv.pdf

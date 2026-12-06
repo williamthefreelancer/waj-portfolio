@@ -1,0 +1,20 @@
+/*
+Theme Name: WAJ Portfolio
+Theme URI: https://williamantwinejohnson.com
+Author: William Antwine Johnson
+Author URI: https://williamantwinejohnson.com
+Description: A one-page WordPress block theme portfolio for decision makers in paid ads, landing page optimization, and lead generation. All primary content lives on the front page as anchored sections.
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 8.0
+Version: 1.2.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: waj-portfolio
+Tags: full-site-editing, block-patterns, block-styles, portfolio, one-page, custom-colors, custom-fonts, one-column, wide-blocks
+*/
+
+/* Fallback base; primary styles live in theme.json + assets/css/theme.css */
+body {
+	margin: 0;
+}

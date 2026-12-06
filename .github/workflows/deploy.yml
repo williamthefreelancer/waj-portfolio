@@ -1,0 +1,37 @@
+# Deploy WAJ Portfolio theme → DreamHost (williamantwinejohnson.com)
+#
+# Required secrets:
+#   SSH_PRIVATE_KEY, SSH_HOST, SSH_USERNAME, SSH_TARGET
+# SSH_TARGET example: /home/user/williamantwinejohnson.com/wp-content/themes/waj-portfolio
+
+name: Deploy WordPress Theme
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-theme
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy theme via SSH
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to wp-content/themes
+        uses: easingthemes/ssh-deploy@v6.0.1
+        with:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          REMOTE_HOST: ${{ secrets.SSH_HOST }}
+          REMOTE_USER: ${{ secrets.SSH_USERNAME }}
+          SOURCE: "./"
+          TARGET: ${{ secrets.SSH_TARGET }}
+          EXCLUDE: "/.git/, /.github/, /node_modules/, /README.md, /.gitignore"
