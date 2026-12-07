@@ -63,20 +63,29 @@ function waj_portfolio_calendar_booking_url(): string {
  */
 function waj_portfolio_ensure_thank_you_page(): ?WP_Post {
 	$slug = waj_portfolio_thank_you_slug();
-	$existing = get_page_by_path( $slug );
-	if ( $existing instanceof WP_Post && 'publish' === $existing->post_status ) {
-		return $existing;
-	}
+
+	$found = get_posts(
+		array(
+			'name'             => $slug,
+			'post_type'        => 'page',
+			'post_status'      => array( 'publish', 'draft', 'pending', 'private' ),
+			'posts_per_page'   => 1,
+			'suppress_filters' => true,
+		)
+	);
+	$existing = ( isset( $found[0] ) && $found[0] instanceof WP_Post ) ? $found[0] : null;
 
 	if ( $existing instanceof WP_Post ) {
-		wp_update_post(
-			array(
-				'ID'          => $existing->ID,
-				'post_status' => 'publish',
-			)
-		);
-		$fresh = get_post( $existing->ID );
-		return $fresh instanceof WP_Post ? $fresh : null;
+		if ( 'publish' !== $existing->post_status ) {
+			wp_update_post(
+				array(
+					'ID'          => $existing->ID,
+					'post_status' => 'publish',
+				)
+			);
+			$existing = get_post( $existing->ID );
+		}
+		return $existing instanceof WP_Post ? $existing : null;
 	}
 
 	$inserted = wp_insert_post(
@@ -98,11 +107,10 @@ function waj_portfolio_ensure_thank_you_page(): ?WP_Post {
 	return $post instanceof WP_Post ? $post : null;
 }
 add_action( 'after_switch_theme', 'waj_portfolio_ensure_thank_you_page' );
+add_action( 'admin_init', 'waj_portfolio_ensure_thank_you_page' );
 add_action( 'init', static function (): void {
-	if ( get_option( 'waj_portfolio_thank_you_ready' ) ) {
-		return;
-	}
-	if ( waj_portfolio_ensure_thank_you_page() instanceof WP_Post ) {
+	$page = waj_portfolio_ensure_thank_you_page();
+	if ( $page instanceof WP_Post && 'publish' === $page->post_status ) {
 		update_option( 'waj_portfolio_thank_you_ready', 1, false );
 	}
 }, 30 );
