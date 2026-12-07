@@ -143,7 +143,7 @@ function waj_portfolio_customize_booking_thanks( WP_Customize_Manager $wp_custom
 add_action( 'customize_register', 'waj_portfolio_customize_booking_thanks', 20 );
 
 /**
- * Render thank-you markup (calendar embed + phone).
+ * Render thank-you markup (native calendar + phone + optional Google embed).
  */
 function waj_portfolio_render_booking_thanks(): void {
 	$phone_display = waj_portfolio_booking_phone_display();
@@ -153,9 +153,9 @@ function waj_portfolio_render_booking_thanks(): void {
 	?>
 	<section class="waj-booking-thanks waj-reveal" aria-labelledby="waj-thanks-heading">
 		<p class="waj-section__label"><?php esc_html_e( 'Booking received', 'waj-portfolio' ); ?></p>
-		<h1 id="waj-thanks-heading"><?php esc_html_e( 'Thanks — pick a time so we can talk on Google Meet.', 'waj-portfolio' ); ?></h1>
+		<h1 id="waj-thanks-heading"><?php esc_html_e( 'Thanks — lock a live slot.', 'waj-portfolio' ); ?></h1>
 		<p class="waj-booking-thanks__lead">
-			<?php esc_html_e( 'Your request is in. Choose a slot below (or call/text) and we’ll use Google Meet when we’re ready to get on the stream.', 'waj-portfolio' ); ?>
+			<?php esc_html_e( 'Your request is in SureContact. Pick an open time for Google Meet, Zoom, or a WAJ Room — or call/text below.', 'waj-portfolio' ); ?>
 		</p>
 
 		<div class="waj-booking-thanks__phone">
@@ -174,10 +174,24 @@ function waj_portfolio_render_booking_thanks(): void {
 			</p>
 		</div>
 
+		<div class="waj-booking-thanks__calendar">
+			<h2 class="waj-booking-thanks__calendar-title"><?php esc_html_e( 'WAJ calendar', 'waj-portfolio' ); ?></h2>
+			<?php
+			if ( function_exists( 'waj_calendar_render_booking_widget' ) ) {
+				waj_calendar_render_booking_widget(
+					array(
+						'context'          => 'thank-you',
+						'show_lead_fields' => true,
+					)
+				);
+			}
+			?>
+		</div>
+
 		<?php if ( $calendar_url !== '' ) : ?>
-			<div class="waj-booking-thanks__calendar">
-				<h2 class="waj-booking-thanks__calendar-title"><?php esc_html_e( 'Schedule on Google Calendar', 'waj-portfolio' ); ?></h2>
-				<p><?php esc_html_e( 'Pick an open time. You’ll get a Google Meet link for the call.', 'waj-portfolio' ); ?></p>
+			<div class="waj-booking-thanks__calendar waj-booking-thanks__calendar--google">
+				<h2 class="waj-booking-thanks__calendar-title"><?php esc_html_e( 'Or use Google Appointment Schedule', 'waj-portfolio' ); ?></h2>
+				<p><?php esc_html_e( 'Fallback Google Calendar booking page (creates a Meet when booked).', 'waj-portfolio' ); ?></p>
 				<div class="waj-booking-thanks__embed">
 					<iframe
 						src="<?php echo esc_url( $calendar_url ); ?>"
@@ -189,29 +203,8 @@ function waj_portfolio_render_booking_thanks(): void {
 				</div>
 				<p class="waj-form-note">
 					<a href="<?php echo esc_url( $calendar_url ); ?>" target="_blank" rel="noopener noreferrer">
-						<?php esc_html_e( 'Open scheduler in a new tab', 'waj-portfolio' ); ?>
+						<?php esc_html_e( 'Open Google scheduler in a new tab', 'waj-portfolio' ); ?>
 					</a>
-				</p>
-			</div>
-		<?php else : ?>
-			<div class="waj-booking-thanks__calendar waj-booking-thanks__calendar--pending">
-				<h2 class="waj-booking-thanks__calendar-title"><?php esc_html_e( 'Google Meet scheduling', 'waj-portfolio' ); ?></h2>
-				<p>
-					<?php
-					esc_html_e(
-						'The live calendar embed will appear here once the Google Calendar Appointment schedule URL is set under Appearance → Customize → WAJ Forms.',
-						'waj-portfolio'
-					);
-					?>
-				</p>
-				<p>
-					<?php
-					printf(
-						/* translators: %s: phone number */
-						esc_html__( 'Meanwhile, call or text %s to lock a time.', 'waj-portfolio' ),
-						esc_html( $phone_display )
-					);
-					?>
 				</p>
 			</div>
 		<?php endif; ?>

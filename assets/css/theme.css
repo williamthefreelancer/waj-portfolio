@@ -1153,6 +1153,270 @@ body {
 	text-decoration: none;
 }
 
+/* Native WAJ calendar */
+.waj-calendar,
+.waj-contact-calendar {
+	width: min(34rem, 100%);
+	margin: 1.5rem 0 0;
+	display: grid;
+	gap: 0.85rem;
+}
+
+.waj-calendar__label {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--muted, #6B645A);
+}
+
+.waj-calendar__lead {
+	margin: 0;
+	color: var(--wp--preset--color--muted, #6B645A);
+	max-width: 36ch;
+}
+
+.waj-calendar__lead-fields,
+.waj-calendar label {
+	display: grid;
+	gap: 0.3rem;
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-size: 0.82rem;
+	font-weight: 600;
+}
+
+.waj-calendar__lead-fields {
+	gap: 0.75rem;
+}
+
+.waj-calendar input,
+.waj-calendar select,
+.waj-webinar-form input {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.75rem 0.9rem;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 18%, transparent);
+	border-radius: 2px;
+	background: var(--wp--preset--color--white, #fff);
+	font: inherit;
+	color: var(--wp--preset--color--ink, #1A1814);
+}
+
+.waj-calendar__slots {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	min-height: 2.5rem;
+}
+
+.waj-calendar__slot {
+	appearance: none;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 18%, transparent);
+	background: transparent;
+	color: inherit;
+	padding: 0.55rem 0.8rem;
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-size: 0.88rem;
+	font-weight: 600;
+	cursor: pointer;
+	border-radius: 2px;
+}
+
+.waj-calendar__slot.is-selected,
+.waj-calendar__slot:hover {
+	background: var(--wp--preset--color--accent, #254D45);
+	border-color: var(--wp--preset--color--accent, #254D45);
+	color: var(--wp--preset--color--accent-contrast, #F6F1EB);
+}
+
+.waj-calendar__submit,
+.waj-webinar-form button,
+.waj-room-join button,
+.waj-room-controls button,
+.waj-room-chat button {
+	appearance: none;
+	border: 0;
+	cursor: pointer;
+	padding: 0.85rem 1.3rem;
+	border-radius: 2px;
+	background: var(--wp--preset--color--accent, #254D45);
+	color: var(--wp--preset--color--accent-contrast, #F6F1EB);
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-weight: 600;
+	font-size: 0.95rem;
+	justify-self: start;
+}
+
+.waj-calendar__submit:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.waj-calendar__join {
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-weight: 600;
+}
+
+.waj-calendar__status.is-ok,
+.waj-form-status.is-ok {
+	color: var(--wp--preset--color--accent, #254D45);
+}
+
+.waj-calendar__status.is-err {
+	color: #9b2c2c;
+}
+
+/* Webinar + room */
+.waj-webinar {
+	display: grid;
+	gap: 2rem;
+	margin-top: 2rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 12%, transparent);
+}
+
+.waj-webinar__facts {
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	gap: 0.35rem;
+}
+
+.waj-webinar-form {
+	display: grid;
+	gap: 0.75rem;
+	max-width: 28rem;
+}
+
+.waj-room-join,
+.waj-room-controls,
+.waj-room-chat form {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+	align-items: end;
+}
+
+.waj-room-join label {
+	display: grid;
+	gap: 0.3rem;
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-size: 0.82rem;
+	font-weight: 600;
+	flex: 1 1 12rem;
+}
+
+.waj-room-videos {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 0.75rem;
+	margin: 1rem 0;
+}
+
+.waj-room-tile {
+	position: relative;
+	background: #141210;
+	min-height: 160px;
+	overflow: hidden;
+}
+
+.waj-room-tile__media {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.waj-room-tile__name {
+	position: absolute;
+	left: 0.5rem;
+	bottom: 0.5rem;
+	padding: 0.2rem 0.45rem;
+	background: rgba(0, 0, 0, 0.55);
+	color: #fff;
+	font-size: 0.75rem;
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+}
+
+.waj-room-chat {
+	margin-top: 1rem;
+	display: grid;
+	gap: 0.5rem;
+}
+
+.waj-room-chat ul {
+	list-style: none;
+	margin: 0;
+	padding: 0.75rem;
+	max-height: 12rem;
+	overflow: auto;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 14%, transparent);
+	background: color-mix(in srgb, var(--wp--preset--color--surface, #E8E0D5) 70%, #fff);
+}
+
+.waj-room-chat li + li {
+	margin-top: 0.35rem;
+}
+
+.waj-room-page {
+	background:
+		radial-gradient(120% 80% at 10% 0%, color-mix(in srgb, #254D45 18%, transparent), transparent 55%),
+		linear-gradient(180deg, #F6F1EB 0%, #E8E0D5 100%);
+	min-height: 100vh;
+	margin: 0;
+	color: var(--wp--preset--color--ink, #1A1814);
+}
+
+.waj-room-page__main {
+	width: min(56rem, 100%);
+	margin: 0 auto;
+	padding: 2rem 1.25rem 3rem;
+}
+
+.waj-room-page__header h1 {
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	margin: 0.35rem 0;
+}
+
+.waj-room-page__back {
+	margin-top: 2rem;
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+}
+
+.waj-broadcast-schedule__webinars {
+	margin-top: 1.25rem;
+	padding-top: 1rem;
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 12%, transparent);
+}
+
+.waj-broadcast-schedule__webinars-title {
+	margin: 0 0 0.5rem;
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-size: 0.95rem;
+}
+
+.waj-broadcast-schedule__webinar-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: grid;
+	gap: 0.55rem;
+}
+
+.waj-broadcast-schedule__webinar-list a {
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.waj-broadcast-schedule__when {
+	display: block;
+	font-size: 0.85rem;
+	color: var(--wp--preset--color--muted, #6B645A);
+}
+
 /* Mobile: keep brand dominant; tighten hero copy air */
 @media (max-width: 781px) {
 	.waj-hero {
