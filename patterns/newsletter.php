@@ -17,7 +17,7 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"alignwide"} -->
-	<p class="alignwide">Tell me your industry and the service you sell. I’ll send focused notes — and X walkthroughs — on how to identify the real bottleneck and what to fix next. Built to hand off into SureContact when you’re ready.</p>
+	<p class="alignwide">For hospitality, private membership clubs, and tourism teams — tell me what you sell and where bookings stall. I’ll send focused notes — and X walkthroughs — on the real bottleneck and what to fix next. Built to hand off into SureContact when you’re ready.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:html -->

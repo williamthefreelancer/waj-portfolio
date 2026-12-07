@@ -18,11 +18,11 @@ $cv = get_template_directory_uri() . '/assets/william-antwine-johnson-cv.pdf';
 		<!-- wp:column {"width":"58%"} -->
 		<div class="wp-block-column" style="flex-basis:58%">
 			<!-- wp:heading {"level":2} -->
-			<h2 class="wp-block-heading">I build the bridge between your ads and the lead you actually wanted.</h2>
+			<h2 class="wp-block-heading">I build the bridge between your ads and the booking you actually wanted.</h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
-			<p>I’m William Antwine Johnson — foundational skills in landing page optimization and lead generation, working with Cursor, WordPress block themes, Figma, SureContact, and paid search on Google and YouTube. Actively learning X ads. Available for decision makers who want a direct path.</p>
+			<p>I’m William Antwine Johnson — foundational skills in landing page optimization and lead generation for hospitality, private membership clubs, and tourism. I work with Cursor, WordPress block themes, Figma, SureContact, and paid search on Google and YouTube. Actively learning X ads. Available for operators who want a direct path from ad to booking.</p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:buttons -->

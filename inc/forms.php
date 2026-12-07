@@ -266,11 +266,11 @@ function waj_portfolio_render_newsletter_form(): void {
 		</label>
 		<label>
 			<?php esc_html_e( 'Your industry', 'waj-portfolio' ); ?>
-			<input type="text" name="industry" required placeholder="e.g. home services, SaaS, hospitality" autocomplete="organization-title" />
+			<input type="text" name="industry" required placeholder="e.g. hospitality, private club, tourism" autocomplete="organization-title" />
 		</label>
 		<label>
 			<?php esc_html_e( 'Specific service or business', 'waj-portfolio' ); ?>
-			<input type="text" name="service" required placeholder="e.g. roofing leads, demo bookings" />
+			<input type="text" name="service" required placeholder="e.g. boutique hotel stays, membership inquiries, tour bookings" />
 		</label>
 		<button type="submit"><?php esc_html_e( 'Send me the tips', 'waj-portfolio' ); ?></button>
 		<p class="waj-form-status" role="status" aria-live="polite" hidden></p>

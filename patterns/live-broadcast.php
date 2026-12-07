@@ -17,7 +17,7 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"alignwide"} -->
-	<p class="alignwide">Short, honest notes on paid ads, landing pages, and lead follow-up — video when the stream is live, audio when Convoy radio is in radio mode. Configure streams under Appearance → Customize → WAJ Broadcast.</p>
+	<p class="alignwide">Short, honest notes for hospitality, private clubs, and tourism — paid ads, landing pages, and booking follow-up. Video when the stream is live, audio when Convoy radio is in radio mode. Configure streams under Appearance → Customize → WAJ Broadcast.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50"}}}} -->
@@ -39,13 +39,13 @@
 			<!-- wp:list -->
 			<ul class="wp-block-list">
 				<!-- wp:list-item -->
-				<li>Where your landing page is leaking paid traffic</li>
+				<li>Where your booking page is leaking paid traffic</li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
 				<li>Google &amp; YouTube budget moves that stay sane</li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li>CRM follow-up so leads don’t go cold</li>
+				<li>CRM follow-up so inquiries don’t go cold</li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
 				<li>Notes from learning X ads in public</li>

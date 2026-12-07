@@ -21,7 +21,7 @@ $x3 = $img( 'x-surecontact-leads.jpg' );
 	<!-- /wp:paragraph -->
 
 	<!-- wp:heading {"align":"wide","level":2} -->
-	<h2 class="wp-block-heading alignwide">Pinned posts for decision makers who buy attention.</h2>
+	<h2 class="wp-block-heading alignwide">Pinned posts for hospitality, clubs, and tourism operators who buy attention.</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"alignwide"} -->
