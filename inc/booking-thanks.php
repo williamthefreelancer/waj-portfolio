@@ -12,17 +12,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Public phone shown after booking (personal / Google Voice).
+ * Public Google Voice number shown after booking.
  */
 function waj_portfolio_booking_phone_display(): string {
-	return '(980) 461-9980';
+	return '(704) 412-1256';
 }
 
 /**
- * E.164 phone for tel: links.
+ * E.164 Google Voice number for tel: links.
  */
 function waj_portfolio_booking_phone_tel(): string {
-	return '+19804619980';
+	return '+17044121256';
+}
+
+/**
+ * Linked personal / forwarding number (optional note on thank-you).
+ */
+function waj_portfolio_booking_phone_personal_display(): string {
+	return '(980) 461-9980';
 }
 
 /**
@@ -144,12 +151,18 @@ function waj_portfolio_render_booking_thanks(): void {
 		</p>
 
 		<div class="waj-booking-thanks__phone">
-			<p class="waj-booking-thanks__phone-label"><?php esc_html_e( 'Call or text', 'waj-portfolio' ); ?></p>
+			<p class="waj-booking-thanks__phone-label"><?php esc_html_e( 'Call or text — Google Voice', 'waj-portfolio' ); ?></p>
 			<p class="waj-booking-thanks__phone-number">
 				<a href="<?php echo esc_url( 'tel:' . $phone_tel ); ?>"><?php echo esc_html( $phone_display ); ?></a>
 			</p>
 			<p class="waj-booking-thanks__phone-note">
-				<?php esc_html_e( 'Personal line — also rings Google Voice.', 'waj-portfolio' ); ?>
+				<?php
+				printf(
+					/* translators: %s: personal phone number */
+					esc_html__( 'Forwards with personal line %s.', 'waj-portfolio' ),
+					esc_html( waj_portfolio_booking_phone_personal_display() )
+				);
+				?>
 			</p>
 		</div>
 
