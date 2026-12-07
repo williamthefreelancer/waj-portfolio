@@ -13,11 +13,11 @@
 	<!-- /wp:html -->
 
 	<!-- wp:heading {"align":"wide","level":2} -->
-	<h2 class="wp-block-heading alignwide">Tune in for live tips while your campaigns are running.</h2>
+	<h2 class="wp-block-heading alignwide">Live tips while campaigns run.</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"alignwide"} -->
-	<p class="alignwide">Short, honest notes for hospitality, private clubs, and tourism — paid ads, landing pages, and booking follow-up. Video when the stream is live, audio when Convoy radio is in radio mode. Configure streams under Appearance → Customize → WAJ Broadcast.</p>
+	<p class="alignwide">Ads, landing pages, booking follow-up — video or Convoy radio.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:columns {"align":"wide","style":{"spacing":{"blockGap":{"left":"var:preset|spacing|50"}}}} -->
@@ -39,16 +39,16 @@
 			<!-- wp:list -->
 			<ul class="wp-block-list">
 				<!-- wp:list-item -->
-				<li>Where your booking page is leaking paid traffic</li>
+				<li>Booking pages leaking paid traffic</li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li>Google &amp; YouTube budget moves that stay sane</li>
+				<li>Sane Google &amp; YouTube budgets</li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li>CRM follow-up so inquiries don’t go cold</li>
+				<li>CRM follow-up that sticks</li>
 				<!-- /wp:list-item -->
 				<!-- wp:list-item -->
-				<li>Notes from learning X ads in public</li>
+				<li>X ads — learning in public</li>
 				<!-- /wp:list-item -->
 			</ul>
 			<!-- /wp:list -->

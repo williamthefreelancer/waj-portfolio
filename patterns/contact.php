@@ -17,11 +17,11 @@
 	<!-- /wp:paragraph -->
 
 	<!-- wp:heading {"align":"wide","level":2} -->
-	<h2 class="wp-block-heading alignwide">Tell me what you’re trying to fill — I’ll tell you how I’d approach it.</h2>
+	<h2 class="wp-block-heading alignwide">Tell me what you’re trying to fill.</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"alignwide"} -->
-	<p class="alignwide">Hospitality, clubs, and tourism only need one clear path. Book a short call for paid ads support, landing page optimization, booking/lead setup, or a WordPress build that matches the offer.</p>
+	<p class="alignwide">Book a short call — ads, landing pages, or WordPress.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:html -->

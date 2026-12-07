@@ -927,7 +927,7 @@ function waj_portfolio_render_broadcast_schedule(): void {
 		if ( $webinars !== array() ) :
 			?>
 			<div class="waj-broadcast-schedule__webinars">
-				<h4 class="waj-broadcast-schedule__webinars-title"><?php esc_html_e( 'Upcoming webinars', 'waj-portfolio' ); ?></h4>
+				<h4 class="waj-broadcast-schedule__webinars-title"><?php esc_html_e( 'Upcoming shows', 'waj-portfolio' ); ?></h4>
 				<ul class="waj-broadcast-schedule__webinar-list">
 					<?php foreach ( $webinars as $webinar ) : ?>
 						<li>
@@ -947,7 +947,7 @@ function waj_portfolio_render_broadcast_schedule(): void {
 				</ul>
 				<p class="waj-form-note">
 					<a href="<?php echo esc_url( get_post_type_archive_link( 'waj_webinar' ) ?: home_url( '/webinars/' ) ); ?>">
-						<?php esc_html_e( 'All webinars →', 'waj-portfolio' ); ?>
+						<?php esc_html_e( 'All shows →', 'waj-portfolio' ); ?>
 					</a>
 				</p>
 			</div>

@@ -26,11 +26,11 @@ $work    = function_exists( 'waj_portfolio_home_hash' ) ? waj_portfolio_home_has
 		<!-- /wp:heading -->
 
 		<!-- wp:paragraph {"className":"waj-hero__lead"} -->
-		<p class="waj-hero__lead">Your paid ads should open doors — not burn budget.</p>
+		<p class="waj-hero__lead">Paid ads that open doors — not burn budget.</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:paragraph {"className":"waj-hero__support"} -->
-		<p class="waj-hero__support">I help hospitality, private membership clubs, and tourism companies tighten landing pages, clarify the guest path, and run Google &amp; YouTube ads with less waste.</p>
+		<p class="waj-hero__support">Landing pages and Google &amp; YouTube ads for hospitality, clubs, and tourism.</p>
 		<!-- /wp:paragraph -->
 
 		<!-- wp:buttons {"className":"waj-cta-row","style":{"spacing":{"blockGap":"0.75rem"}}} -->

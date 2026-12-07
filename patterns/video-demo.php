@@ -13,11 +13,11 @@
 	<!-- /wp:paragraph -->
 
 	<!-- wp:heading {"align":"wide","level":2} -->
-	<h2 class="wp-block-heading alignwide">Watch how I approach a landing page for paid traffic.</h2>
+	<h2 class="wp-block-heading alignwide">Landing pages built for paid traffic.</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"alignwide"} -->
-	<p class="alignwide">A short walkthrough of the ad-to-form path — Cursor, WordPress, Figma, and the lead handoff.</p>
+	<p class="alignwide">Ad → form → handoff. Short walkthrough.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:group {"align":"wide","className":"waj-embed-frame","layout":{"type":"default"}} -->

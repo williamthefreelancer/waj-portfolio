@@ -21,11 +21,11 @@ $x3 = $img( 'x-surecontact-leads.jpg' );
 	<!-- /wp:paragraph -->
 
 	<!-- wp:heading {"align":"wide","level":2} -->
-	<h2 class="wp-block-heading alignwide">Pinned posts for hospitality, clubs, and tourism operators who buy attention.</h2>
+	<h2 class="wp-block-heading alignwide">Pinned posts for operators who buy attention.</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"alignwide"} -->
-	<p class="alignwide">Short lessons on landing page optimization, X ads, and CRM follow-up — learning in public.</p>
+	<p class="alignwide">Landing pages. X ads. CRM follow-up.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:columns {"align":"wide","className":"waj-x-grid"} -->
@@ -40,7 +40,7 @@ $x3 = $img( 'x-surecontact-leads.jpg' );
 			</div>
 			<!-- /wp:group -->
 			<!-- wp:paragraph -->
-			<p><strong>Landing pages that convert paid clicks</strong><br>What to fix before you raise budget.</p>
+			<p><strong>Landing pages that convert</strong><br>Fix before you raise budget.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
@@ -55,7 +55,7 @@ $x3 = $img( 'x-surecontact-leads.jpg' );
 			</div>
 			<!-- /wp:group -->
 			<!-- wp:paragraph -->
-			<p><strong>X ads without the fog</strong><br>Audience, creative, and offer lined up before spend.</p>
+			<p><strong>X ads without the fog</strong><br>Audience, creative, offer — then spend.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->
@@ -70,7 +70,7 @@ $x3 = $img( 'x-surecontact-leads.jpg' );
 			</div>
 			<!-- /wp:group -->
 			<!-- wp:paragraph -->
-			<p><strong>Leads into SureContact (and beyond)</strong><br>So the form fill doesn’t die in the inbox.</p>
+			<p><strong>Leads into SureContact</strong><br>So form fills don’t die in the inbox.</p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:column -->

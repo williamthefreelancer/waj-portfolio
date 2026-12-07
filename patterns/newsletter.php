@@ -13,11 +13,11 @@
 	<!-- /wp:paragraph -->
 
 	<!-- wp:heading {"align":"wide","level":2} -->
-	<h2 class="wp-block-heading alignwide">Tips so you aren’t making the same mistake again.</h2>
+	<h2 class="wp-block-heading alignwide">Tips that stop the same mistake.</h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"alignwide"} -->
-	<p class="alignwide">For hospitality, private membership clubs, and tourism teams — tell me what you sell and where bookings stall. I’ll send focused notes — and X walkthroughs — on the real bottleneck and what to fix next. Built to hand off into SureContact when you’re ready.</p>
+	<p class="alignwide">Tell me what you sell and where bookings stall.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:html -->

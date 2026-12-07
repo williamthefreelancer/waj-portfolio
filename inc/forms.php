@@ -274,7 +274,7 @@ function waj_portfolio_render_newsletter_form(): void {
 		</label>
 		<button type="submit"><?php esc_html_e( 'Send me the tips', 'waj-portfolio' ); ?></button>
 		<p class="waj-form-status" role="status" aria-live="polite" hidden></p>
-		<p class="waj-form-note"><?php esc_html_e( 'Submissions sync into SureContact (Booking Inquiries) and email you directly.', 'waj-portfolio' ); ?></p>
+		<p class="waj-form-note"><?php esc_html_e( 'Goes to SureContact — and your inbox.', 'waj-portfolio' ); ?></p>
 	</form>
 	<?php
 }

@@ -26,7 +26,7 @@ require_once WAJ_PORTFOLIO_DIR . '/inc/calendar/bootstrap.php';
  * @return string[]
  */
 function waj_portfolio_onepager_sections(): array {
-	return array( 'top', 'work', 'x', 'posts', 'live', 'newsletter', 'about', 'contact' );
+	return array( 'top', 'work', 'x', 'posts', 'live', 'shows', 'newsletter', 'about', 'contact' );
 }
 
 /**

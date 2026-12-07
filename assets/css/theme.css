@@ -505,6 +505,23 @@ body {
 	margin: 0;
 }
 
+.waj-shows__all {
+	margin-top: 1.25rem;
+	font-family: var(--wp--preset--font-family--syne, "Syne", sans-serif);
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+.waj-shows__all a {
+	color: var(--wp--preset--color--accent, #254D45);
+	text-decoration: none;
+}
+
+.waj-shows__all a:hover,
+.waj-shows__all a:focus-visible {
+	text-decoration: underline;
+}
+
 /* Live / radio strip — edge-to-edge, no cream gutters around the band */
 .waj-broadcast {
 	background: linear-gradient(180deg, #1A1814 0%, #254D45 100%);

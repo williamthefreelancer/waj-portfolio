@@ -349,13 +349,13 @@ function waj_calendar_webinar_content( string $content ): string {
 				</label>
 				<button type="submit"><?php esc_html_e( 'Save my seat', 'waj-portfolio' ); ?></button>
 				<p class="waj-form-status" data-waj-webinar-status hidden></p>
-				<p class="waj-form-note"><?php esc_html_e( 'Registration syncs into SureContact as Webinar Registrant.', 'waj-portfolio' ); ?></p>
+				<p class="waj-form-note"><?php esc_html_e( 'Registration syncs to SureContact.', 'waj-portfolio' ); ?></p>
 			</form>
 		</div>
 
 		<div class="waj-webinar__room" data-waj-webinar-room>
 			<h2><?php esc_html_e( 'Broadcast room', 'waj-portfolio' ); ?></h2>
-			<p class="waj-webinar__room-lead"><?php esc_html_e( 'Enter your name to join. Hosts use the host PIN from the webinar editor.', 'waj-portfolio' ); ?></p>
+			<p class="waj-webinar__room-lead"><?php esc_html_e( 'Enter your name to join. Hosts use the PIN.', 'waj-portfolio' ); ?></p>
 			<div class="waj-room-join" data-waj-room-join>
 				<label><?php esc_html_e( 'Display name', 'waj-portfolio' ); ?>
 					<input type="text" data-waj-room-name autocomplete="nickname" />

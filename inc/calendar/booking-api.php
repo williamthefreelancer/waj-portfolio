@@ -73,7 +73,7 @@ function waj_calendar_render_booking_widget( array $args = array() ): void {
 	>
 		<p class="waj-calendar__label"><?php esc_html_e( 'Book a Google Meet', 'waj-portfolio' ); ?></p>
 		<p class="waj-calendar__lead">
-			<?php esc_html_e( 'Choose an open time. You’ll get a Google Meet link, and the booking syncs into SureContact.', 'waj-portfolio' ); ?>
+			<?php esc_html_e( 'Pick a time. You get a Meet link.', 'waj-portfolio' ); ?>
 		</p>
 
 		<?php if ( $show_lead ) : ?>

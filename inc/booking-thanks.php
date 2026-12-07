@@ -197,7 +197,7 @@ function waj_portfolio_render_thanks_questionnaire( array $ctx ): void {
 		?>
 		<div class="waj-thanks-intake waj-thanks-intake--done">
 			<h2 class="waj-booking-thanks__calendar-title"><?php esc_html_e( 'Questionnaire received', 'waj-portfolio' ); ?></h2>
-			<p><?php esc_html_e( 'I’ll use your answers to shape the Google Meet — thanks for filling this in.', 'waj-portfolio' ); ?></p>
+			<p><?php esc_html_e( 'Got it — I’ll use this on the Meet.', 'waj-portfolio' ); ?></p>
 		</div>
 		<?php
 		return;
@@ -208,7 +208,7 @@ function waj_portfolio_render_thanks_questionnaire( array $ctx ): void {
 			<?php
 			printf(
 				/* translators: %s: first name */
-				esc_html__( '%s — three questions before we Meet', 'waj-portfolio' ),
+				esc_html__( '%s — three quick questions', 'waj-portfolio' ),
 				esc_html( $first )
 			);
 			?>
@@ -217,7 +217,7 @@ function waj_portfolio_render_thanks_questionnaire( array $ctx ): void {
 			<?php
 			printf(
 				/* translators: 1: company label, 2: service interest */
-				esc_html__( 'Personalized for %1$s. You asked about %2$s — answer so the call isn’t generic.', 'waj-portfolio' ),
+				esc_html__( 'For %1$s · about %2$s. Answer so the call isn’t generic.', 'waj-portfolio' ),
 				esc_html( $label ),
 				esc_html( $service )
 			);
@@ -327,16 +327,16 @@ function waj_portfolio_render_thanks_broadcast_cta(): void {
 	$url = waj_portfolio_broadcast_stack_url();
 	?>
 	<div class="waj-thanks-broadcast">
-		<h2 class="waj-booking-thanks__calendar-title"><?php esc_html_e( 'Live broadcast & webinars', 'waj-portfolio' ); ?></h2>
+		<h2 class="waj-booking-thanks__calendar-title"><?php esc_html_e( 'Live shows', 'waj-portfolio' ); ?></h2>
 		<p class="waj-booking-thanks__lead">
-			<?php esc_html_e( 'Join the webinar stack — register, enter the WAJ Room, and catch replays when you’re ready.', 'waj-portfolio' ); ?>
+			<?php esc_html_e( 'Register, join the WAJ Room, catch replays.', 'waj-portfolio' ); ?>
 		</p>
 		<a class="waj-thanks-broadcast__btn" href="<?php echo esc_url( $url ); ?>">
-			<?php esc_html_e( 'Open broadcasting', 'waj-portfolio' ); ?>
+			<?php esc_html_e( 'Open shows', 'waj-portfolio' ); ?>
 		</a>
 		<p class="waj-form-note">
 			<a href="<?php echo esc_url( function_exists( 'waj_portfolio_home_hash' ) ? waj_portfolio_home_hash( 'live' ) : home_url( '/#live' ) ); ?>">
-				<?php esc_html_e( 'Or tune the #live convoy on the home page', 'waj-portfolio' ); ?>
+				<?php esc_html_e( 'Or tune #live on the home page', 'waj-portfolio' ); ?>
 			</a>
 		</p>
 	</div>
@@ -373,7 +373,7 @@ function waj_portfolio_render_booking_thanks(): void {
 			<?php
 			printf(
 				/* translators: %s: company/property label */
-				esc_html__( 'Your request for %s is in SureContact. Answer the questionnaire, book a Google Meet, or jump into the live broadcast stack below.', 'waj-portfolio' ),
+				esc_html__( 'Request for %s is in. Answer the questions, book a Meet, or open shows below.', 'waj-portfolio' ),
 				esc_html( $label )
 			);
 			?>
