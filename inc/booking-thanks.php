@@ -248,12 +248,10 @@ function waj_portfolio_render_thanks_questionnaire( array $ctx ): void {
 				<input type="hidden" name="email" value="<?php echo esc_attr( $ctx['email'] ); ?>" />
 			<?php endif; ?>
 
-			<p class="waj-hp" aria-hidden="true">
-				<label>
-					<?php esc_html_e( 'Leave blank', 'waj-portfolio' ); ?>
-					<input type="text" name="waj_website" value="" tabindex="-1" autocomplete="off" />
-				</label>
-			</p>
+			<div class="waj-hp" aria-hidden="true">
+				<label for="waj-intake-hp"><?php esc_html_e( 'Leave blank', 'waj-portfolio' ); ?></label>
+				<input id="waj-intake-hp" type="text" name="waj_website" value="" tabindex="-1" autocomplete="off" />
+			</div>
 
 			<?php if ( $ctx['email'] === '' ) : ?>
 				<label>

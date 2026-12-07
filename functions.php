@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WAJ_PORTFOLIO_VERSION', '1.4.4' );
+define( 'WAJ_PORTFOLIO_VERSION', '1.4.5' );
 define( 'WAJ_PORTFOLIO_DIR', get_template_directory() );
 define( 'WAJ_PORTFOLIO_URI', get_template_directory_uri() );
 

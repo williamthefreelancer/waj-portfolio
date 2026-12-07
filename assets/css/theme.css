@@ -710,8 +710,9 @@ body {
 
 .waj-newsletter-form input,
 .waj-newsletter-form select,
-.waj-contact-form input,
-.waj-contact-form textarea {
+.waj-contact-form input:not([type="hidden"]):not([type="checkbox"]),
+.waj-contact-form textarea,
+.waj-contact-form select {
 	box-sizing: border-box;
 	width: 100%;
 	max-width: 100%;
@@ -822,12 +823,20 @@ body {
 }
 
 .waj-hp {
-	position: absolute;
-	left: -10000px;
-	top: auto;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
+	position: absolute !important;
+	left: 0 !important;
+	top: 0 !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	clip-path: inset(50%) !important;
+	border: 0 !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+	white-space: nowrap !important;
 }
 
 .waj-form-note {
@@ -922,10 +931,21 @@ body {
 }
 
 .waj-contact-form {
+	position: relative;
 	display: grid;
 	gap: 0.75rem;
 	max-width: var(--waj-contact-form-width);
 	margin-top: 0.15rem;
+}
+
+.waj-contact-form input[type="hidden"] {
+	display: none !important;
+	position: absolute !important;
+	width: 0 !important;
+	height: 0 !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
 }
 
 .waj-contact-form textarea {
@@ -1069,25 +1089,30 @@ body {
 
 .waj-thanks-intake,
 .waj-thanks-broadcast {
-	margin: 2rem 0;
-	padding-top: 1.5rem;
+	margin: 1.5rem 0;
+	padding-top: 1.25rem;
 	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 12%, transparent);
 }
 
-.waj-thanks-intake-form {
-	display: grid;
-	gap: 0.85rem;
-	max-width: 34rem;
+.waj-thanks-intake .waj-booking-thanks__calendar-title {
+	margin: 0 0 0.35rem;
 }
 
-.waj-thanks-intake-form select {
-	box-sizing: border-box;
-	width: 100%;
-	padding: 0.75rem 0.9rem;
-	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 18%, transparent);
-	border-radius: 2px;
-	background: var(--wp--preset--color--white, #fff);
-	font: inherit;
+.waj-thanks-intake .waj-booking-thanks__lead {
+	margin: 0 0 0.85rem;
+	max-width: 36rem;
+}
+
+.waj-thanks-intake-form {
+	position: relative;
+	display: grid;
+	gap: 0.75rem;
+	max-width: 34rem;
+	margin: 0;
+}
+
+.waj-thanks-intake-form textarea {
+	min-height: 5.5rem;
 }
 
 .waj-thanks-broadcast__btn {
