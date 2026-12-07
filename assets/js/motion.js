@@ -1,6 +1,40 @@
 (() => {
 	const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+	/* Floating jump-to-top */
+	const jumpTop = document.querySelector('[data-waj-jump-top]');
+	if (jumpTop instanceof HTMLElement) {
+		jumpTop.hidden = false;
+
+		const toggleJumpTop = () => {
+			const show = window.scrollY > Math.min(420, window.innerHeight * 0.55);
+			jumpTop.classList.toggle('is-visible', show);
+		};
+
+		toggleJumpTop();
+		window.addEventListener('scroll', toggleJumpTop, { passive: true });
+
+		jumpTop.addEventListener('click', (event) => {
+			const href = jumpTop.getAttribute('href') || '';
+			const hash = href.split('#')[1] || 'top';
+			const target = document.getElementById(hash) || document.getElementById('top');
+			const linkUrl = new URL(href, window.location.href);
+			const samePage =
+				linkUrl.pathname.replace(/\/$/, '') ===
+				window.location.pathname.replace(/\/$/, '');
+
+			if (samePage || target) {
+				event.preventDefault();
+				const destination = target || document.body;
+				destination.scrollIntoView({
+					behavior: reduce ? 'auto' : 'smooth',
+					block: 'start',
+				});
+				history.pushState(null, '', `#${hash}`);
+			}
+		});
+	}
+
 	/* Section reveal */
 	const revealNodes = document.querySelectorAll('.waj-reveal');
 	if (reduce) {

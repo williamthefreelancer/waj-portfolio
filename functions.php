@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WAJ_PORTFOLIO_VERSION', '1.2.8' );
+define( 'WAJ_PORTFOLIO_VERSION', '1.2.9' );
 define( 'WAJ_PORTFOLIO_DIR', get_template_directory() );
 define( 'WAJ_PORTFOLIO_URI', get_template_directory_uri() );
 
@@ -210,6 +210,27 @@ function waj_portfolio_enqueue_editor_assets(): void {
 	);
 }
 add_action( 'enqueue_block_editor_assets', 'waj_portfolio_enqueue_editor_assets' );
+
+/**
+ * Floating jump-to-top control (site-wide).
+ */
+function waj_portfolio_jump_top_button(): void {
+	$href = esc_url( waj_portfolio_home_hash( 'top' ) );
+	?>
+	<a
+		class="waj-jump-top"
+		href="<?php echo $href; ?>"
+		aria-label="<?php echo esc_attr__( 'Back to top', 'waj-portfolio' ); ?>"
+		data-waj-jump-top
+		hidden
+	>
+		<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+			<path fill="currentColor" d="M12 5.5 5.8 11.7l1.4 1.4L11 9.3V19h2V9.3l3.8 3.8 1.4-1.4z"/>
+		</svg>
+	</a>
+	<?php
+}
+add_action( 'wp_footer', 'waj_portfolio_jump_top_button' );
 
 /**
  * Theme image URI helper for patterns.
