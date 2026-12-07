@@ -33,7 +33,7 @@
 		<!-- /wp:post-template -->
 
 		<!-- wp:query-no-results -->
-			<!-- wp:paragraph {"placeholder":"Add a webinar in WP Admin to fill this section.","className":"waj-posts-empty"} -->
+			<!-- wp:paragraph {"placeholder":"Add a show in WP Admin to fill this section.","className":"waj-posts-empty"} -->
 			<p class="waj-posts-empty">No shows yet.</p>
 			<!-- /wp:paragraph -->
 		<!-- /wp:query-no-results -->
