@@ -438,21 +438,6 @@ function waj_portfolio_render_contact_form(): void {
 			<a href="mailto:hello@williamantwinejohnson.com">hello@williamantwinejohnson.com</a>
 		</p>
 	</form>
-	<?php if ( function_exists( 'waj_calendar_render_booking_widget' ) ) : ?>
-		<div class="waj-contact-calendar alignwide">
-			<?php
-			waj_calendar_render_booking_widget(
-				array(
-					'context'          => 'contact',
-					'show_lead_fields' => false,
-				)
-			);
-			?>
-			<p class="waj-form-note">
-				<?php esc_html_e( 'Fill the form above first (name + email), then confirm a slot here — or finish on the thank-you page. Bookings sync to SureContact.', 'waj-portfolio' ); ?>
-			</p>
-		</div>
-	<?php endif; ?>
 	<?php
 }
 
@@ -596,7 +581,7 @@ function waj_portfolio_handle_form_submit(): void {
 			. "Notes:\n{$message}\n\n"
 			. 'Site: ' . home_url( '/' ) . "\n";
 
-		$ok_msg = __( 'Request received — next, pick a Meet time.', 'waj-portfolio' );
+		$ok_msg = __( 'Request received — next, book your Google Meet.', 'waj-portfolio' );
 	}
 
 	$headers = array(

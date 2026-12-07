@@ -19,8 +19,7 @@ function waj_calendar_enqueue_assets(): void {
 		return;
 	}
 
-	$on_calendar_surface = is_front_page() || is_page( 'thank-you' );
-	if ( ! $on_calendar_surface ) {
+	if ( ! is_page( 'thank-you' ) ) {
 		return;
 	}
 

@@ -1056,11 +1056,16 @@ body {
 	}
 }
 
-/* Booking thank-you (post-submit Meet + phone) */
+/* Booking thank-you (Google Meet picker only) */
 .waj-booking-thanks {
-	width: min(42rem, 100%);
+	width: min(34rem, 100%);
 	margin-inline: auto;
 	padding-inline: var(--waj-content-gutter);
+}
+
+.waj-booking-thanks .waj-calendar {
+	margin-top: 0;
+	width: 100%;
 }
 
 .waj-booking-thanks h1 {
