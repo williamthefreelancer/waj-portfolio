@@ -15,20 +15,9 @@
 		<p>Register, join the room, catch replays.</p>
 		<!-- /wp:paragraph -->
 
-		<!-- wp:query {"queryId":21,"query":{"perPage":10,"pages":0,"offset":0,"postType":"waj_webinar","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true}} -->
-		<div class="wp-block-query">
-			<!-- wp:post-template -->
-				<!-- wp:post-title {"isLink":true,"level":2} /-->
-				<!-- wp:post-excerpt /-->
-			<!-- /wp:post-template -->
-
-			<!-- wp:query-no-results -->
-				<!-- wp:paragraph -->
-				<p>No shows yet.</p>
-				<!-- /wp:paragraph -->
-			<!-- /wp:query-no-results -->
-		</div>
-		<!-- /wp:query -->
+		<!-- wp:html -->
+		<div data-waj-shows-slot="grid" data-waj-shows-limit="12" class="alignwide"></div>
+		<!-- /wp:html -->
 	</div>
 	<!-- /wp:group -->
 </main>

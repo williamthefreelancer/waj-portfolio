@@ -313,7 +313,7 @@ function waj_calendar_webinar_content( string $content ): string {
 	?>
 	<section class="waj-webinar" data-waj-webinar data-webinar-id="<?php echo esc_attr( (string) $post_id ); ?>" data-room="<?php echo esc_attr( $room ); ?>">
 		<div class="waj-webinar__meta">
-			<p class="waj-section__label"><?php esc_html_e( 'Webinar', 'waj-portfolio' ); ?></p>
+			<p class="waj-section__label"><?php esc_html_e( 'Show', 'waj-portfolio' ); ?></p>
 			<ul class="waj-webinar__facts">
 				<?php if ( $starts !== '' ) : ?>
 					<li><strong><?php esc_html_e( 'Starts', 'waj-portfolio' ); ?></strong> <?php echo esc_html( $starts ); ?></li>
@@ -391,22 +391,45 @@ function waj_calendar_webinar_content( string $content ): string {
 add_filter( 'the_content', 'waj_calendar_webinar_content' );
 
 /**
- * Upcoming webinars for #live broadcast schedule merge.
+ * Format a show datetime string for display.
+ */
+function waj_calendar_format_show_when( string $raw, string $timezone = '' ): string {
+	$raw = trim( $raw );
+	if ( $raw === '' ) {
+		return '';
+	}
+
+	try {
+		$tz  = $timezone !== '' ? new DateTimeZone( $timezone ) : wp_timezone();
+		$dt  = new DateTimeImmutable( $raw, $tz );
+		$fmt = $dt->format( 'D · g:i A' );
+		return $fmt;
+	} catch ( Exception $e ) {
+		return $raw;
+	}
+}
+
+/**
+ * Upcoming shows for homepage grid + #live schedule merge.
  *
- * @return array<int, array{title:string,when:string,url:string,replay:string,status:string}>
+ * @return array<int, array{id:int,title:string,excerpt:string,when:string,when_raw:string,url:string,replay:string,status:string,thumb:string}>
  */
 function waj_calendar_upcoming_webinars( int $limit = 5 ): array {
 	$query = new WP_Query(
 		array(
-			'post_type'      => 'waj_webinar',
-			'post_status'    => 'publish',
-			'posts_per_page' => $limit,
-			'meta_key'       => '_waj_starts_at',
-			'orderby'        => 'meta_value',
-			'order'          => 'ASC',
+			'post_type'              => 'waj_webinar',
+			'post_status'            => 'publish',
+			'posts_per_page'         => max( 1, $limit * 3 ),
+			'meta_key'               => '_waj_starts_at',
+			'orderby'                => 'meta_value',
+			'order'                  => 'ASC',
+			'no_found_rows'          => true,
+			'update_post_meta_cache' => true,
+			'update_post_term_cache' => false,
 		)
 	);
 
+	$now = current_time( 'mysql' );
 	$out = array();
 	foreach ( $query->posts as $post ) {
 		if ( ! $post instanceof WP_Post ) {
@@ -416,13 +439,104 @@ function waj_calendar_upcoming_webinars( int $limit = 5 ): array {
 		if ( 'cancelled' === $status ) {
 			continue;
 		}
-		$out[] = array(
-			'title'  => get_the_title( $post ),
-			'when'   => (string) get_post_meta( $post->ID, '_waj_starts_at', true ),
-			'url'    => (string) get_permalink( $post ),
-			'replay' => (string) get_post_meta( $post->ID, '_waj_replay_url', true ),
-			'status' => $status ?: 'scheduled',
+		$when_raw = (string) get_post_meta( $post->ID, '_waj_starts_at', true );
+		$tz       = (string) get_post_meta( $post->ID, '_waj_timezone', true );
+		// Skip past shows unless currently marked live.
+		if ( $when_raw !== '' && $when_raw < $now && 'live' !== $status ) {
+			continue;
+		}
+		$excerpt = has_excerpt( $post ) ? get_the_excerpt( $post ) : wp_trim_words( wp_strip_all_tags( (string) $post->post_content ), 18 );
+		$thumb   = get_the_post_thumbnail_url( $post, 'medium_large' );
+		$out[]   = array(
+			'id'       => (int) $post->ID,
+			'title'    => get_the_title( $post ),
+			'excerpt'  => is_string( $excerpt ) ? $excerpt : '',
+			'when'     => waj_calendar_format_show_when( $when_raw, $tz ),
+			'when_raw' => $when_raw,
+			'url'      => (string) get_permalink( $post ),
+			'replay'   => (string) get_post_meta( $post->ID, '_waj_replay_url', true ),
+			'status'   => $status ?: 'scheduled',
+			'thumb'    => is_string( $thumb ) ? $thumb : '',
 		);
+		if ( count( $out ) >= $limit ) {
+			break;
+		}
 	}
 	return $out;
 }
+
+/**
+ * Homepage / pattern grid for upcoming shows.
+ */
+function waj_calendar_render_shows_grid( int $limit = 3 ): void {
+	$shows      = waj_calendar_upcoming_webinars( $limit );
+	$all        = get_post_type_archive_link( 'waj_webinar' ) ?: home_url( '/webinars/' );
+	$on_archive = is_post_type_archive( 'waj_webinar' );
+	?>
+	<div class="waj-shows-grid alignwide" data-waj-shows-grid>
+		<?php if ( $shows === array() ) : ?>
+			<p class="waj-posts-empty"><?php esc_html_e( 'No shows yet.', 'waj-portfolio' ); ?></p>
+		<?php else : ?>
+			<ul class="waj-shows-grid__list">
+				<?php foreach ( $shows as $show ) : ?>
+					<li class="waj-show-card">
+						<a class="waj-show-card__media" href="<?php echo esc_url( $show['url'] ); ?>">
+							<?php if ( $show['thumb'] !== '' ) : ?>
+								<img src="<?php echo esc_url( $show['thumb'] ); ?>" alt="" loading="lazy" width="640" height="360" />
+							<?php else : ?>
+								<span class="waj-show-card__placeholder" aria-hidden="true"></span>
+							<?php endif; ?>
+						</a>
+						<?php if ( $show['when'] !== '' ) : ?>
+							<p class="waj-show-card__when">
+								<time datetime="<?php echo esc_attr( $show['when_raw'] ); ?>"><?php echo esc_html( $show['when'] ); ?></time>
+							</p>
+						<?php endif; ?>
+						<h3 class="waj-show-card__title">
+							<a href="<?php echo esc_url( $show['url'] ); ?>"><?php echo esc_html( $show['title'] ); ?></a>
+						</h3>
+						<?php if ( $show['excerpt'] !== '' ) : ?>
+							<p class="waj-show-card__excerpt"><?php echo esc_html( wp_strip_all_tags( $show['excerpt'] ) ); ?></p>
+						<?php endif; ?>
+						<p class="waj-show-card__cta">
+							<?php if ( 'ended' === $show['status'] && $show['replay'] !== '' ) : ?>
+								<a href="<?php echo esc_url( $show['replay'] ); ?>"><?php esc_html_e( 'Watch replay', 'waj-portfolio' ); ?></a>
+							<?php else : ?>
+								<a href="<?php echo esc_url( $show['url'] ); ?>"><?php esc_html_e( 'Register / join', 'waj-portfolio' ); ?></a>
+							<?php endif; ?>
+						</p>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		<?php endif; ?>
+	</div>
+	<?php if ( ! $on_archive ) : ?>
+		<p class="alignwide waj-shows__all">
+			<a href="<?php echo esc_url( $all ); ?>"><?php esc_html_e( 'All shows →', 'waj-portfolio' ); ?></a>
+		</p>
+	<?php endif; ?>
+	<?php
+}
+
+/**
+ * Swap pattern placeholder for the shows grid.
+ *
+ * @param string               $block_content Rendered block HTML.
+ * @param array<string, mixed> $block         Parsed block.
+ */
+function waj_calendar_render_shows_slot( string $block_content, array $block ): string {
+	if ( ( $block['blockName'] ?? '' ) !== 'core/html' ) {
+		return $block_content;
+	}
+	if ( ! str_contains( $block_content, 'data-waj-shows-slot="grid"' ) ) {
+		return $block_content;
+	}
+	$limit = 3;
+	if ( preg_match( '/data-waj-shows-limit="(\d+)"/', $block_content, $m ) ) {
+		$limit = max( 1, min( 24, (int) $m[1] ) );
+	}
+	ob_start();
+	waj_calendar_render_shows_grid( $limit );
+	return (string) ob_get_clean();
+}
+add_filter( 'render_block', 'waj_calendar_render_shows_slot', 10, 2 );

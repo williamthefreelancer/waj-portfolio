@@ -20,28 +20,8 @@
 	<p class="alignwide">Live sessions with the WAJ Room.</p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:query {"queryId":31,"query":{"perPage":3,"pages":0,"offset":0,"postType":"waj_webinar","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":false},"align":"wide","className":"waj-posts-grid"} -->
-	<div class="wp-block-query alignwide waj-posts-grid">
-		<!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
-			<!-- wp:group {"className":"waj-post-card","layout":{"type":"constrained"}} -->
-			<div class="wp-block-group waj-post-card">
-				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9"} /-->
-				<!-- wp:post-title {"isLink":true,"level":3} /-->
-				<!-- wp:post-excerpt {"moreText":"Register / join"} /-->
-			</div>
-			<!-- /wp:group -->
-		<!-- /wp:post-template -->
-
-		<!-- wp:query-no-results -->
-			<!-- wp:paragraph {"placeholder":"Add a show in WP Admin to fill this section.","className":"waj-posts-empty"} -->
-			<p class="waj-posts-empty">No shows yet.</p>
-			<!-- /wp:paragraph -->
-		<!-- /wp:query-no-results -->
-	</div>
-	<!-- /wp:query -->
-
-	<!-- wp:paragraph {"className":"alignwide waj-shows__all"} -->
-	<p class="alignwide waj-shows__all"><a href="/webinars/">All shows →</a></p>
-	<!-- /wp:paragraph -->
+	<!-- wp:html -->
+	<div data-waj-shows-slot="grid" class="alignwide"></div>
+	<!-- /wp:html -->
 </section>
 <!-- /wp:group -->

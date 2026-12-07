@@ -40,11 +40,11 @@ function waj_calendar_register_cpts(): void {
 		'waj_webinar',
 		array(
 			'labels'              => array(
-				'name'          => __( 'Webinars', 'waj-portfolio' ),
-				'singular_name' => __( 'Webinar', 'waj-portfolio' ),
-				'add_new_item'  => __( 'Add webinar', 'waj-portfolio' ),
-				'edit_item'     => __( 'Edit webinar', 'waj-portfolio' ),
-				'view_item'     => __( 'View webinar', 'waj-portfolio' ),
+				'name'          => __( 'Shows', 'waj-portfolio' ),
+				'singular_name' => __( 'Show', 'waj-portfolio' ),
+				'add_new_item'  => __( 'Add show', 'waj-portfolio' ),
+				'edit_item'     => __( 'Edit show', 'waj-portfolio' ),
+				'view_item'     => __( 'View show', 'waj-portfolio' ),
 			),
 			'public'              => true,
 			'publicly_queryable'  => true,
