@@ -1,6 +1,6 @@
 <?php
 /**
- * Booking thank-you page: Google Meet calendar only.
+ * Booking thank-you page: confirmation, phone, Google Meet picker.
  *
  * @package Waj_Portfolio
  */
@@ -143,22 +143,52 @@ function waj_portfolio_customize_booking_thanks( WP_Customize_Manager $wp_custom
 add_action( 'customize_register', 'waj_portfolio_customize_booking_thanks', 20 );
 
 /**
- * Thank-you page: Google Meet booking widget only.
+ * Thank-you page: confirmation + phone + Google Meet booking.
  */
 function waj_portfolio_render_booking_thanks(): void {
+	$phone_display = waj_portfolio_booking_phone_display();
+	$phone_tel     = waj_portfolio_booking_phone_tel();
+	$home          = function_exists( 'waj_portfolio_home_hash' ) ? waj_portfolio_home_hash( 'top' ) : home_url( '/' );
 	?>
 	<section class="waj-booking-thanks waj-reveal" aria-labelledby="waj-thanks-heading">
-		<h1 id="waj-thanks-heading" class="screen-reader-text"><?php esc_html_e( 'Book a Google Meet', 'waj-portfolio' ); ?></h1>
-		<?php
-		if ( function_exists( 'waj_calendar_render_booking_widget' ) ) {
-			waj_calendar_render_booking_widget(
-				array(
-					'context'          => 'thank-you',
-					'show_lead_fields' => true,
-				)
-			);
-		}
-		?>
+		<p class="waj-section__label"><?php esc_html_e( 'Booking received', 'waj-portfolio' ); ?></p>
+		<h1 id="waj-thanks-heading"><?php esc_html_e( 'Thanks — book your Google Meet.', 'waj-portfolio' ); ?></h1>
+		<p class="waj-booking-thanks__lead">
+			<?php esc_html_e( 'Your request is in. Pick an open time below for Google Meet, or call/text if you need me sooner.', 'waj-portfolio' ); ?>
+		</p>
+
+		<div class="waj-booking-thanks__phone">
+			<p class="waj-booking-thanks__phone-label"><?php esc_html_e( 'Call or text — Google Voice', 'waj-portfolio' ); ?></p>
+			<p class="waj-booking-thanks__phone-number">
+				<a href="<?php echo esc_url( 'tel:' . $phone_tel ); ?>"><?php echo esc_html( $phone_display ); ?></a>
+			</p>
+			<p class="waj-booking-thanks__phone-note">
+				<?php
+				printf(
+					/* translators: %s: personal phone number */
+					esc_html__( 'Forwards with personal line %s.', 'waj-portfolio' ),
+					esc_html( waj_portfolio_booking_phone_personal_display() )
+				);
+				?>
+			</p>
+		</div>
+
+		<div class="waj-booking-thanks__calendar">
+			<?php
+			if ( function_exists( 'waj_calendar_render_booking_widget' ) ) {
+				waj_calendar_render_booking_widget(
+					array(
+						'context'          => 'thank-you',
+						'show_lead_fields' => true,
+					)
+				);
+			}
+			?>
+		</div>
+
+		<p class="waj-booking-thanks__back">
+			<a href="<?php echo esc_url( $home ); ?>"><?php esc_html_e( '← Back to portfolio', 'waj-portfolio' ); ?></a>
+		</p>
 	</section>
 	<?php
 }
