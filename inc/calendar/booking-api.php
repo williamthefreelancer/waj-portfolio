@@ -41,17 +41,16 @@ function waj_calendar_enqueue_assets(): void {
 		array(
 			'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
 			'nonce'     => wp_create_nonce( 'waj_calendar' ),
-			'providers' => waj_calendar_available_providers(),
-			'defaultProvider' => waj_calendar_default_provider(),
-			'timezone'  => waj_calendar_timezone_string(),
-			'i18n'      => array(
-				'loading'     => __( 'Loading times…', 'waj-portfolio' ),
-				'noSlots'     => __( 'No open times in this window. Try another day or call.', 'waj-portfolio' ),
-				'booking'     => __( 'Booking…', 'waj-portfolio' ),
-				'booked'      => __( 'Booked — check your email for the join link.', 'waj-portfolio' ),
-				'error'       => __( 'Could not book that slot. Try another time.', 'waj-portfolio' ),
-				'pickSlot'    => __( 'Pick a time', 'waj-portfolio' ),
-				'pickProvider'=> __( 'How should we meet?', 'waj-portfolio' ),
+			'providers'       => waj_calendar_available_providers(),
+			'defaultProvider' => 'meet',
+			'timezone'        => waj_calendar_timezone_string(),
+			'i18n'            => array(
+				'loading'  => __( 'Loading times…', 'waj-portfolio' ),
+				'noSlots'  => __( 'No open times in this window. Try another day or call.', 'waj-portfolio' ),
+				'booking'  => __( 'Booking…', 'waj-portfolio' ),
+				'booked'   => __( 'Booked — check your email for the Google Meet link.', 'waj-portfolio' ),
+				'error'    => __( 'Could not book that slot. Try another time.', 'waj-portfolio' ),
+				'pickSlot' => __( 'Pick a time', 'waj-portfolio' ),
 			),
 		)
 	);
@@ -64,9 +63,8 @@ add_action( 'wp_enqueue_scripts', 'waj_calendar_enqueue_assets', 30 );
  * @param array{context?:string,show_lead_fields?:bool} $args Args.
  */
 function waj_calendar_render_booking_widget( array $args = array() ): void {
-	$context = sanitize_key( (string) ( $args['context'] ?? 'standalone' ) );
+	$context   = sanitize_key( (string) ( $args['context'] ?? 'standalone' ) );
 	$show_lead = ! empty( $args['show_lead_fields'] );
-	$providers = waj_calendar_available_providers();
 	?>
 	<div
 		class="waj-calendar"
@@ -74,9 +72,9 @@ function waj_calendar_render_booking_widget( array $args = array() ): void {
 		data-waj-calendar-context="<?php echo esc_attr( $context ); ?>"
 		data-waj-show-lead="<?php echo $show_lead ? '1' : '0'; ?>"
 	>
-		<p class="waj-calendar__label"><?php esc_html_e( 'Book a live slot', 'waj-portfolio' ); ?></p>
+		<p class="waj-calendar__label"><?php esc_html_e( 'Book a Google Meet', 'waj-portfolio' ); ?></p>
 		<p class="waj-calendar__lead">
-			<?php esc_html_e( 'Choose an open time. You’ll get a Meet, Zoom, or WAJ Room link — and the booking syncs into SureContact.', 'waj-portfolio' ); ?>
+			<?php esc_html_e( 'Choose an open time. You’ll get a Google Meet link, and the booking syncs into SureContact.', 'waj-portfolio' ); ?>
 		</p>
 
 		<?php if ( $show_lead ) : ?>
@@ -105,23 +103,14 @@ function waj_calendar_render_booking_widget( array $args = array() ): void {
 			<input type="date" data-waj-cal-date min="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>" value="<?php echo esc_attr( wp_date( 'Y-m-d' ) ); ?>" />
 		</label>
 
-		<label class="waj-calendar__provider">
-			<?php esc_html_e( 'How should we meet?', 'waj-portfolio' ); ?>
-			<select data-waj-cal-provider>
-				<?php foreach ( $providers as $value => $label ) : ?>
-					<option value="<?php echo esc_attr( $value ); ?>" <?php selected( waj_calendar_default_provider(), $value ); ?>>
-						<?php echo esc_html( $label ); ?>
-					</option>
-				<?php endforeach; ?>
-			</select>
-		</label>
+		<input type="hidden" data-waj-cal-provider value="meet" />
 
 		<div class="waj-calendar__slots" data-waj-cal-slots role="listbox" aria-label="<?php echo esc_attr__( 'Available times', 'waj-portfolio' ); ?>">
 			<p class="waj-calendar__slots-status" data-waj-cal-status><?php esc_html_e( 'Loading times…', 'waj-portfolio' ); ?></p>
 		</div>
 
 		<button type="button" class="waj-calendar__submit" data-waj-cal-submit disabled>
-			<?php esc_html_e( 'Confirm booking', 'waj-portfolio' ); ?>
+			<?php esc_html_e( 'Confirm Google Meet', 'waj-portfolio' ); ?>
 		</button>
 		<p class="waj-calendar__status" data-waj-cal-result role="status" aria-live="polite" hidden></p>
 	</div>
@@ -199,14 +188,11 @@ function waj_calendar_ajax_book(): void {
 	$notes    = isset( $_POST['notes'] ) ? sanitize_textarea_field( wp_unslash( (string) $_POST['notes'] ) ) : '';
 	$start    = isset( $_POST['starts_at'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['starts_at'] ) ) : '';
 	$end      = isset( $_POST['ends_at'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['ends_at'] ) ) : '';
-	$provider = isset( $_POST['provider'] ) ? sanitize_key( wp_unslash( (string) $_POST['provider'] ) ) : waj_calendar_default_provider();
+	// Google Meet only for now (Zoom / WAJ Room stay in codebase for later).
+	$provider = 'meet';
 
 	if ( ! is_email( $email ) || $name === '' || $start === '' || $end === '' ) {
 		wp_send_json_error( array( 'message' => __( 'Name, email, and a time slot are required.', 'waj-portfolio' ) ), 400 );
-	}
-
-	if ( ! in_array( $provider, array( 'meet', 'zoom', 'waj_room' ), true ) ) {
-		$provider = waj_calendar_default_provider();
 	}
 
 	// Re-validate slot is still free.
@@ -334,8 +320,8 @@ function waj_calendar_ajax_book(): void {
 	if ( $join !== '' ) {
 		wp_mail(
 			$email,
-			__( 'Your meeting with William is booked', 'waj-portfolio' ),
-			"Hi {$first},\n\nYou're booked for {$label}.\n\nJoin: {$join}\n\n— William Antwine Johnson\n",
+			__( 'Your Google Meet with William is booked', 'waj-portfolio' ),
+			"Hi {$first},\n\nYou're booked for {$label}.\n\nGoogle Meet: {$join}\n\n— William Antwine Johnson\n",
 			array( 'Content-Type: text/plain; charset=UTF-8' )
 		);
 	}

@@ -355,34 +355,12 @@ function waj_calendar_create_meeting( string $provider, array $args ): array|WP_
 }
 
 /**
- * Providers that are configured enough to offer on the UI.
+ * Providers offered on the booking UI (Google Meet only for now).
  *
  * @return array<string, string>
  */
 function waj_calendar_available_providers(): array {
-	$all = array(
-		'meet'     => __( 'Google Meet', 'waj-portfolio' ),
-		'zoom'     => __( 'Zoom', 'waj-portfolio' ),
-		'waj_room' => __( 'WAJ Room', 'waj-portfolio' ),
+	return array(
+		'meet' => __( 'Google Meet', 'waj-portfolio' ),
 	);
-
-	$ready = array();
-	$google_appt = function_exists( 'waj_portfolio_calendar_booking_url' ) ? waj_portfolio_calendar_booking_url() : '';
-	if ( waj_calendar_setting( 'google_refresh_token' ) !== '' || $google_appt !== '' ) {
-		$ready['meet'] = $all['meet'];
-	}
-	if ( waj_calendar_setting( 'zoom_account_id' ) !== '' && waj_calendar_setting( 'zoom_client_id' ) !== '' ) {
-		$ready['zoom'] = $all['zoom'];
-	}
-	if ( waj_calendar_livekit_ready() ) {
-		$ready['waj_room'] = $all['waj_room'];
-	}
-
-	// Always expose at least the default so booking UI works; provider create may fall back.
-	if ( $ready === array() ) {
-		$def = waj_calendar_default_provider();
-		$ready[ $def ] = $all[ $def ] ?? $all['meet'];
-	}
-
-	return $ready;
 }

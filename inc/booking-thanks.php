@@ -155,7 +155,7 @@ function waj_portfolio_render_booking_thanks(): void {
 		<p class="waj-section__label"><?php esc_html_e( 'Booking received', 'waj-portfolio' ); ?></p>
 		<h1 id="waj-thanks-heading"><?php esc_html_e( 'Thanks — lock a live slot.', 'waj-portfolio' ); ?></h1>
 		<p class="waj-booking-thanks__lead">
-			<?php esc_html_e( 'Your request is in SureContact. Pick an open time for Google Meet, Zoom, or a WAJ Room — or call/text below.', 'waj-portfolio' ); ?>
+			<?php esc_html_e( 'Your request is in SureContact. Pick an open time for Google Meet — or call/text below.', 'waj-portfolio' ); ?>
 		</p>
 
 		<div class="waj-booking-thanks__phone">

@@ -131,8 +131,7 @@
 	const book = async (root) => {
 		const start = root.dataset.wajSelectedStart || '';
 		const end = root.dataset.wajSelectedEnd || '';
-		const providerEl = root.querySelector('[data-waj-cal-provider]');
-		const provider = providerEl instanceof HTMLSelectElement ? providerEl.value : (cfg.defaultProvider || 'meet');
+		const provider = 'meet';
 		const lead = readLead(root);
 		const submit = root.querySelector('[data-waj-cal-submit]');
 

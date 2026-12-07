@@ -67,12 +67,10 @@ function waj_calendar_horizon_days(): int {
 }
 
 /**
- * Default meeting provider.
+ * Default meeting provider (Google Meet only for now).
  */
 function waj_calendar_default_provider(): string {
-	$provider = (string) get_theme_mod( 'waj_calendar_default_provider', 'meet' );
-	$allowed  = array( 'meet', 'zoom', 'waj_room' );
-	return in_array( $provider, $allowed, true ) ? $provider : 'meet';
+	return 'meet';
 }
 
 /**
@@ -112,7 +110,7 @@ function waj_calendar_customize_register( WP_Customize_Manager $wp_customize ): 
 		'waj_calendar',
 		array(
 			'title'       => __( 'WAJ Calendar & Rooms', 'waj-portfolio' ),
-			'description' => __( 'Native booking slots, Meet / Zoom / LiveKit credentials, and default meeting provider. Constants in wp-config.php override these fields.', 'waj-portfolio' ),
+			'description' => __( 'Native booking slots and Google Meet credentials (Zoom / LiveKit fields kept for later). Constants in wp-config.php override these fields.', 'waj-portfolio' ),
 			'priority'    => 166,
 		)
 	);
@@ -182,30 +180,6 @@ function waj_calendar_customize_register( WP_Customize_Manager $wp_customize ): 
 			'label'   => __( 'Bookable days ahead', 'waj-portfolio' ),
 			'section' => 'waj_calendar',
 			'type'    => 'number',
-		)
-	);
-
-	$wp_customize->add_setting(
-		'waj_calendar_default_provider',
-		array(
-			'default'           => 'meet',
-			'sanitize_callback' => static function ( $value ): string {
-				$value = sanitize_text_field( (string) $value );
-				return in_array( $value, array( 'meet', 'zoom', 'waj_room' ), true ) ? $value : 'meet';
-			},
-		)
-	);
-	$wp_customize->add_control(
-		'waj_calendar_default_provider',
-		array(
-			'label'   => __( 'Default meeting provider', 'waj-portfolio' ),
-			'section' => 'waj_calendar',
-			'type'    => 'select',
-			'choices' => array(
-				'meet'     => __( 'Google Meet', 'waj-portfolio' ),
-				'zoom'     => __( 'Zoom', 'waj-portfolio' ),
-				'waj_room' => __( 'WAJ Room (LiveKit)', 'waj-portfolio' ),
-			),
 		)
 	);
 
