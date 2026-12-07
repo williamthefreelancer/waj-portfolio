@@ -29,10 +29,92 @@
 		}
 	};
 
+	const initMultiStep = (form) => {
+		if (!(form instanceof HTMLFormElement) || form.dataset.wajMultistep !== '1') {
+			return;
+		}
+
+		const steps = Array.from(form.querySelectorAll('[data-waj-step]'));
+		if (!steps.length) {
+			return;
+		}
+
+		const state = { index: 0 };
+		const currentEl = form.querySelector('[data-waj-step-current]');
+		const totalEl = form.querySelector('[data-waj-step-total]');
+		const backBtn = form.querySelector('[data-waj-step-back]');
+		const nextBtn = form.querySelector('[data-waj-step-next]');
+		const submitBtn = form.querySelector('[data-waj-step-submit]');
+
+		if (totalEl instanceof HTMLElement) {
+			totalEl.textContent = String(steps.length);
+		}
+
+		const paint = () => {
+			steps.forEach((step, i) => {
+				const active = i === state.index;
+				step.hidden = !active;
+				step.classList.toggle('is-active', active);
+			});
+			if (currentEl instanceof HTMLElement) {
+				currentEl.textContent = String(state.index + 1);
+			}
+			if (backBtn instanceof HTMLButtonElement) {
+				backBtn.hidden = state.index === 0;
+			}
+			if (nextBtn instanceof HTMLButtonElement) {
+				nextBtn.hidden = state.index >= steps.length - 1;
+			}
+			if (submitBtn instanceof HTMLButtonElement) {
+				submitBtn.hidden = state.index < steps.length - 1;
+			}
+		};
+
+		const validateStep = () => {
+			const step = steps[state.index];
+			if (!(step instanceof HTMLElement)) {
+				return true;
+			}
+			const fields = Array.from(step.querySelectorAll('input, select, textarea'));
+			for (const field of fields) {
+				if (!(field instanceof HTMLInputElement || field instanceof HTMLSelectElement || field instanceof HTMLTextAreaElement)) {
+					continue;
+				}
+				if (!field.checkValidity()) {
+					field.reportValidity();
+					return false;
+				}
+			}
+			return true;
+		};
+
+		form._wajGoStep = (nextIndex) => {
+			state.index = Math.max(0, Math.min(steps.length - 1, nextIndex));
+			paint();
+		};
+
+		if (form.dataset.wajStepsBound !== '1') {
+			form.dataset.wajStepsBound = '1';
+			backBtn?.addEventListener('click', () => {
+				form._wajGoStep(state.index - 1);
+			});
+			nextBtn?.addEventListener('click', () => {
+				if (!validateStep()) {
+					return;
+				}
+				form._wajGoStep(state.index + 1);
+			});
+		}
+
+		paint();
+	};
+
 	document.querySelectorAll('form[data-waj-form]').forEach((form) => {
 		if (!(form instanceof HTMLFormElement)) {
 			return;
 		}
+
+		initMultiStep(form);
 
 		form.addEventListener('submit', async (event) => {
 			if (!ajaxUrl || typeof window.fetch !== 'function') {
@@ -59,6 +141,9 @@
 				showStatus(form, message, ok);
 				if (ok) {
 					form.reset();
+					if (typeof form._wajGoStep === 'function') {
+						form._wajGoStep(0);
+					}
 				}
 			} catch (err) {
 				showStatus(form, i18n.error || 'Something went wrong. Please try again.', false);

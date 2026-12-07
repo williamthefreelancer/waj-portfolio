@@ -21,7 +21,7 @@
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"className":"alignwide"} -->
-	<p class="alignwide">Decision makers only need one clear path. Reach out for paid ads support, landing page optimization, lead-gen setup, or a WordPress build that matches the offer. Prefer email? Use <a href="mailto:hello@williamantwinejohnson.com">hello@williamantwinejohnson.com</a>.</p>
+	<p class="alignwide">Decision makers only need one clear path. Book a short call for paid ads support, landing page optimization, lead-gen setup, or a WordPress build that matches the offer.</p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:html -->

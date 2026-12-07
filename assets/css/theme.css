@@ -142,7 +142,8 @@ body {
 
 .waj-section .wp-block-columns,
 .waj-section .waj-embed-frame,
-.waj-section .waj-youtube-grid,
+.waj-section .waj-x-grid,
+.waj-section .waj-posts-grid,
 .waj-section [data-waj-form-slot],
 .waj-section .waj-newsletter-form,
 .waj-section .waj-contact-form,
@@ -173,7 +174,8 @@ body {
 .waj-section > .waj-section__label.alignwide,
 .waj-section > .waj-availability.alignwide,
 .waj-section > .waj-embed-frame.alignwide,
-.waj-section > .waj-youtube-grid.alignwide,
+.waj-section > .waj-x-grid.alignwide,
+.waj-section > .waj-posts-grid.alignwide,
 .waj-section > .wp-block-columns.alignwide,
 .waj-section > .waj-on-air.alignwide,
 .waj-section > [data-waj-form-slot].alignwide {
@@ -371,8 +373,8 @@ body {
 	font: inherit;
 }
 
-.waj-youtube-grid.wp-block-columns,
-.waj-youtube-grid {
+.waj-x-grid.wp-block-columns,
+.waj-x-grid {
 	display: grid !important;
 	gap: var(--waj-stack-loose);
 	margin-top: 0;
@@ -380,21 +382,33 @@ body {
 }
 
 @media (min-width: 782px) {
-	.waj-youtube-grid.wp-block-columns,
-	.waj-youtube-grid {
+	.waj-x-grid.wp-block-columns,
+	.waj-x-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 		gap: 1.25rem;
 	}
 
-	.waj-youtube-grid > .wp-block-column {
+	.waj-x-grid > .wp-block-column {
 		flex-basis: auto !important;
 		width: auto !important;
 	}
 }
 
-.waj-youtube-card figcaption,
-.waj-youtube-card .wp-element-caption,
-.waj-youtube-card p {
+.waj-x-card .waj-embed-frame {
+	aspect-ratio: 16 / 9;
+}
+
+.waj-x-card__media {
+	display: block;
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
+.waj-x-card figcaption,
+.waj-x-card .wp-element-caption,
+.waj-x-card p {
 	font-family: var(--wp--preset--font-family--syne, "Syne", sans-serif);
 	font-size: 0.9rem;
 	margin-top: 0.55rem;
@@ -403,9 +417,89 @@ body {
 	line-height: 1.4;
 }
 
-.waj-youtube-card p strong {
+.waj-x-card p strong {
 	display: block;
 	margin-bottom: 0.2rem;
+}
+
+.waj-posts-grid {
+	margin-top: 0;
+}
+
+.waj-posts-grid .wp-block-post-template {
+	gap: var(--waj-stack-loose);
+	margin: 0;
+}
+
+@media (min-width: 782px) {
+	.waj-posts-grid .wp-block-post-template.is-layout-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+}
+
+.waj-post-card {
+	height: 100%;
+}
+
+.waj-post-card .wp-block-post-featured-image {
+	margin: 0 0 0.75rem;
+	overflow: clip;
+}
+
+.waj-post-card .wp-block-post-featured-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 2px;
+}
+
+.waj-post-card .wp-block-post-title {
+	font-family: var(--wp--preset--font-family--syne, "Syne", sans-serif);
+	font-size: 1.05rem;
+	line-height: 1.25;
+	margin: 0 0 0.45rem;
+}
+
+.waj-post-card .wp-block-post-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.waj-post-card .wp-block-post-title a:hover,
+.waj-post-card .wp-block-post-title a:focus-visible {
+	color: var(--wp--preset--color--accent, #254D45);
+}
+
+.waj-post-card .wp-block-post-excerpt {
+	margin: 0;
+}
+
+.waj-post-card .wp-block-post-excerpt p,
+.waj-post-card .wp-block-post-excerpt__excerpt {
+	font-family: var(--wp--preset--font-family--syne, "Syne", sans-serif);
+	font-size: 0.9rem;
+	line-height: 1.45;
+	color: var(--wp--preset--color--muted, #6B645A);
+	margin: 0;
+}
+
+.waj-post-card .wp-block-post-excerpt__more-text,
+.waj-post-card .wp-block-post-excerpt__more-link {
+	display: inline-block;
+	margin-top: 0.55rem;
+	font-family: var(--wp--preset--font-family--syne, "Syne", sans-serif);
+	font-size: 0.82rem;
+	font-weight: 600;
+	color: var(--wp--preset--color--accent, #254D45);
+	text-decoration: none;
+}
+
+.waj-posts-empty {
+	color: var(--wp--preset--color--muted, #6B645A);
+	margin: 0;
 }
 
 /* Live / radio strip — edge-to-edge, no cream gutters around the band */
@@ -517,6 +611,7 @@ body {
 .waj-newsletter-form input:focus,
 .waj-newsletter-form select:focus,
 .waj-contact-form input:focus,
+.waj-contact-form select:focus,
 .waj-contact-form textarea:focus {
 	outline: 2px solid var(--wp--preset--color--accent, #254D45);
 	outline-offset: 1px;
@@ -547,6 +642,67 @@ body {
 .waj-contact-form button:disabled {
 	opacity: 0.72;
 	cursor: wait;
+}
+
+.waj-booking-form {
+	display: grid;
+	gap: 0.85rem;
+}
+
+.waj-booking-form .waj-step {
+	display: grid;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.waj-booking-form .waj-step[hidden] {
+	display: none !important;
+}
+
+.waj-booking-form legend {
+	font-family: var(--wp--preset--font-family--syne, "Syne", sans-serif);
+	font-size: 1.05rem;
+	font-weight: 700;
+	padding: 0;
+	margin: 0 0 0.15rem;
+}
+
+.waj-step-progress {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--syne, "Syne", sans-serif);
+	font-size: 0.78rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--muted, #6B645A);
+}
+
+.waj-step-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.65rem;
+	align-items: center;
+}
+
+.waj-contact-form .waj-step-back {
+	background: transparent;
+	color: var(--wp--preset--color--ink, #1A1814);
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 22%, transparent);
+}
+
+.waj-check {
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: flex-start;
+	gap: 0.65rem;
+}
+
+.waj-check input {
+	width: auto;
+	margin-top: 0.2rem;
 }
 
 .waj-hp {
@@ -582,6 +738,19 @@ body {
 
 .waj-form-embed {
 	max-width: 34rem;
+}
+
+.waj-form-embed--surecontact {
+	max-width: min(40rem, 100%);
+}
+
+.waj-surecontact-embed {
+	display: block;
+	width: 100%;
+	min-height: 52rem;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
 }
 
 /* About / skills */

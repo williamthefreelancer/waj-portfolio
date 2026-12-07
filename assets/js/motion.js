@@ -27,7 +27,7 @@
 	}
 
 	/* One-pager scroll spy — highlight the section in view */
-	const sectionIds = ['top', 'work', 'youtube', 'live', 'newsletter', 'about', 'contact'];
+	const sectionIds = ['top', 'work', 'x', 'posts', 'live', 'newsletter', 'about', 'contact'];
 	const sections = sectionIds
 		.map((id) => document.getElementById(id))
 		.filter(Boolean);

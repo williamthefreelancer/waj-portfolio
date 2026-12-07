@@ -143,7 +143,7 @@ function waj_portfolio_customize_forms( WP_Customize_Manager $wp_customize ): vo
 		'waj_portfolio_contact_shortcode',
 		array(
 			'label'       => __( 'Contact embed shortcode', 'waj-portfolio' ),
-			'description' => __( 'Paste a SureContact / SureForms shortcode to replace the built-in contact form.', 'waj-portfolio' ),
+			'description' => __( 'Optional. Leave empty for the built-in multi-step booking form. Paste a SureContact shortcode/iframe only when you have a working share link.', 'waj-portfolio' ),
 			'section'     => 'waj_portfolio_forms',
 			'type'        => 'textarea',
 		)
@@ -280,7 +280,20 @@ function waj_portfolio_render_newsletter_form(): void {
 }
 
 /**
- * Render contact form markup (or shortcode override).
+ * Optional SureContact hosted embed URL. Empty by default — hosted /f/ URLs currently 404;
+ * use Customizer shortcode or filter when SureContact returns a working share link.
+ */
+function waj_portfolio_surecontact_contact_embed_url(): string {
+	/**
+	 * Filter the SureContact contact / booking form embed URL.
+	 *
+	 * @param string $url Embed URL (empty disables iframe).
+	 */
+	return (string) apply_filters( 'waj_portfolio_surecontact_contact_embed_url', '' );
+}
+
+/**
+ * Render contact form markup (shortcode, SureContact iframe, or multi-step booking form).
  */
 function waj_portfolio_render_contact_form(): void {
 	$shortcode = trim( (string) get_theme_mod( 'waj_portfolio_contact_shortcode', '' ) );
@@ -291,14 +304,35 @@ function waj_portfolio_render_contact_form(): void {
 		return;
 	}
 
+	$embed_url = trim( waj_portfolio_surecontact_contact_embed_url() );
+	if ( $embed_url !== '' ) {
+		?>
+		<div class="waj-contact-form alignwide waj-form-embed waj-form-embed--surecontact">
+			<iframe
+				class="waj-surecontact-embed"
+				src="<?php echo esc_url( $embed_url ); ?>"
+				title="<?php echo esc_attr__( 'Book a call', 'waj-portfolio' ); ?>"
+				loading="lazy"
+				referrerpolicy="no-referrer-when-downgrade"
+			></iframe>
+			<p class="waj-form-note">
+				<?php esc_html_e( 'Prefer email?', 'waj-portfolio' ); ?>
+				<a href="mailto:hello@williamantwinejohnson.com">hello@williamantwinejohnson.com</a>
+			</p>
+		</div>
+		<?php
+		return;
+	}
+
 	$action = esc_url( admin_url( 'admin-ajax.php' ) );
 	$nonce  = wp_create_nonce( 'waj_portfolio_form' );
 	?>
 	<form
-		class="waj-contact-form alignwide"
+		class="waj-contact-form alignwide waj-booking-form"
 		method="post"
 		action="<?php echo $action; ?>"
 		data-waj-form="contact"
+		data-waj-multistep="1"
 		novalidate
 	>
 		<input type="hidden" name="action" value="waj_portfolio_submit" />
@@ -311,25 +345,98 @@ function waj_portfolio_render_contact_form(): void {
 				<input type="text" name="waj_website" value="" tabindex="-1" autocomplete="off" />
 			</label>
 		</p>
-		<label>
-			<?php esc_html_e( 'Name', 'waj-portfolio' ); ?>
-			<input type="text" name="name" required autocomplete="name" placeholder="Your name" />
-		</label>
-		<label>
-			<?php esc_html_e( 'Work email', 'waj-portfolio' ); ?>
-			<input type="email" name="email" required autocomplete="email" placeholder="you@company.com" />
-		</label>
-		<label>
-			<?php esc_html_e( 'Company / role', 'waj-portfolio' ); ?>
-			<input type="text" name="company" placeholder="Decision maker at…" autocomplete="organization" />
-		</label>
-		<label>
-			<?php esc_html_e( 'How can I help?', 'waj-portfolio' ); ?>
-			<textarea name="message" required placeholder="Ads, landing page, leads, WordPress — what’s the goal?"></textarea>
-		</label>
-		<button type="submit"><?php esc_html_e( 'Send message', 'waj-portfolio' ); ?></button>
+
+		<p class="waj-step-progress" aria-live="polite">
+			<span class="waj-step-progress__label"><?php esc_html_e( 'Step', 'waj-portfolio' ); ?></span>
+			<span data-waj-step-current>1</span> / <span data-waj-step-total>3</span>
+		</p>
+
+		<fieldset class="waj-step is-active" data-waj-step="1">
+			<legend><?php esc_html_e( 'About you', 'waj-portfolio' ); ?></legend>
+			<label>
+				<?php esc_html_e( 'First name', 'waj-portfolio' ); ?>
+				<input type="text" name="first_name" required autocomplete="given-name" placeholder="<?php echo esc_attr__( 'First name', 'waj-portfolio' ); ?>" />
+			</label>
+			<label>
+				<?php esc_html_e( 'Last name', 'waj-portfolio' ); ?>
+				<input type="text" name="last_name" required autocomplete="family-name" placeholder="<?php echo esc_attr__( 'Last name', 'waj-portfolio' ); ?>" />
+			</label>
+			<label>
+				<?php esc_html_e( 'Work email', 'waj-portfolio' ); ?>
+				<input type="email" name="email" required autocomplete="email" placeholder="you@company.com" />
+			</label>
+			<label>
+				<?php esc_html_e( 'Phone', 'waj-portfolio' ); ?>
+				<input type="tel" name="phone" autocomplete="tel" placeholder="+1…" />
+			</label>
+		</fieldset>
+
+		<fieldset class="waj-step" data-waj-step="2" hidden>
+			<legend><?php esc_html_e( 'What you need', 'waj-portfolio' ); ?></legend>
+			<label>
+				<?php esc_html_e( 'Company or project', 'waj-portfolio' ); ?>
+				<input type="text" name="company" autocomplete="organization" placeholder="<?php echo esc_attr__( 'Company or project', 'waj-portfolio' ); ?>" />
+			</label>
+			<label>
+				<?php esc_html_e( 'What do you need help with?', 'waj-portfolio' ); ?>
+				<select name="service_interest" required>
+					<option value=""><?php esc_html_e( 'Select one…', 'waj-portfolio' ); ?></option>
+					<option value="Landing page optimization"><?php esc_html_e( 'Landing page optimization', 'waj-portfolio' ); ?></option>
+					<option value="Lead generation"><?php esc_html_e( 'Lead generation', 'waj-portfolio' ); ?></option>
+					<option value="WordPress / block themes"><?php esc_html_e( 'WordPress / block themes', 'waj-portfolio' ); ?></option>
+					<option value="SureContact setup"><?php esc_html_e( 'SureContact setup', 'waj-portfolio' ); ?></option>
+					<option value="Paid ads (Google / YouTube / X)"><?php esc_html_e( 'Paid ads (Google / YouTube / X)', 'waj-portfolio' ); ?></option>
+					<option value="Other / not sure"><?php esc_html_e( 'Other / not sure', 'waj-portfolio' ); ?></option>
+				</select>
+			</label>
+			<label>
+				<?php esc_html_e( 'Project timeline', 'waj-portfolio' ); ?>
+				<select name="project_timeline" required>
+					<option value=""><?php esc_html_e( 'Select one…', 'waj-portfolio' ); ?></option>
+					<option value="ASAP (this week)"><?php esc_html_e( 'ASAP (this week)', 'waj-portfolio' ); ?></option>
+					<option value="Within 2 weeks"><?php esc_html_e( 'Within 2 weeks', 'waj-portfolio' ); ?></option>
+					<option value="This month"><?php esc_html_e( 'This month', 'waj-portfolio' ); ?></option>
+					<option value="Just exploring"><?php esc_html_e( 'Just exploring', 'waj-portfolio' ); ?></option>
+				</select>
+			</label>
+			<label>
+				<?php esc_html_e( 'Anything else I should know?', 'waj-portfolio' ); ?>
+				<textarea name="message" placeholder="<?php echo esc_attr__( 'Goals, links, constraints…', 'waj-portfolio' ); ?>"></textarea>
+			</label>
+		</fieldset>
+
+		<fieldset class="waj-step" data-waj-step="3" hidden>
+			<legend><?php esc_html_e( 'Schedule preferences', 'waj-portfolio' ); ?></legend>
+			<label>
+				<?php esc_html_e( 'Preferred meeting window', 'waj-portfolio' ); ?>
+				<select name="preferred_meeting_window" required>
+					<option value=""><?php esc_html_e( 'Select one…', 'waj-portfolio' ); ?></option>
+					<option value="Morning (before noon)"><?php esc_html_e( 'Morning (before noon)', 'waj-portfolio' ); ?></option>
+					<option value="Afternoon"><?php esc_html_e( 'Afternoon', 'waj-portfolio' ); ?></option>
+					<option value="Evening"><?php esc_html_e( 'Evening', 'waj-portfolio' ); ?></option>
+					<option value="Flexible / anytime"><?php esc_html_e( 'Flexible / anytime', 'waj-portfolio' ); ?></option>
+				</select>
+			</label>
+			<label>
+				<?php esc_html_e( 'Preferred date (optional)', 'waj-portfolio' ); ?>
+				<input type="date" name="preferred_date" />
+			</label>
+			<label class="waj-check">
+				<input type="checkbox" name="consent" value="1" required />
+				<span><?php esc_html_e( 'I agree to be contacted about this booking request.', 'waj-portfolio' ); ?></span>
+			</label>
+		</fieldset>
+
+		<div class="waj-step-actions">
+			<button type="button" class="waj-step-back" data-waj-step-back hidden><?php esc_html_e( 'Back', 'waj-portfolio' ); ?></button>
+			<button type="button" class="waj-step-next" data-waj-step-next><?php esc_html_e( 'Continue', 'waj-portfolio' ); ?></button>
+			<button type="submit" data-waj-step-submit hidden><?php esc_html_e( 'Request a call', 'waj-portfolio' ); ?></button>
+		</div>
 		<p class="waj-form-status" role="status" aria-live="polite" hidden></p>
-		<p class="waj-form-note"><?php esc_html_e( 'Submissions email you directly. Add a SureContact shortcode or webhook under Appearance → Customize → WAJ Forms when ready.', 'waj-portfolio' ); ?></p>
+		<p class="waj-form-note">
+			<?php esc_html_e( 'Prefer email?', 'waj-portfolio' ); ?>
+			<a href="mailto:hello@williamantwinejohnson.com">hello@williamantwinejohnson.com</a>
+		</p>
 	</form>
 	<?php
 }
@@ -417,31 +524,55 @@ function waj_portfolio_handle_form_submit(): void {
 
 		$ok_msg = __( 'Got it — focused tips are on the way.', 'waj-portfolio' );
 	} else {
-		$name    = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['name'] ) ) : '';
-		$company = isset( $_POST['company'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['company'] ) ) : '';
-		$message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( (string) $_POST['message'] ) ) : '';
+		$first_name = isset( $_POST['first_name'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['first_name'] ) ) : '';
+		$last_name  = isset( $_POST['last_name'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['last_name'] ) ) : '';
+		$name       = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['name'] ) ) : '';
+		if ( $name === '' ) {
+			$name = trim( $first_name . ' ' . $last_name );
+		}
+		$company   = isset( $_POST['company'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['company'] ) ) : '';
+		$phone     = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['phone'] ) ) : '';
+		$message   = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( (string) $_POST['message'] ) ) : '';
+		$service   = isset( $_POST['service_interest'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['service_interest'] ) ) : '';
+		$timeline  = isset( $_POST['project_timeline'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['project_timeline'] ) ) : '';
+		$window    = isset( $_POST['preferred_meeting_window'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['preferred_meeting_window'] ) ) : '';
+		$pref_date = isset( $_POST['preferred_date'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['preferred_date'] ) ) : '';
+		$consent   = ! empty( $_POST['consent'] );
 
-		if ( $name === '' || $message === '' ) {
-			$respond( false, __( 'Name and message are required.', 'waj-portfolio' ), esc_url_raw( (string) ( $_POST['waj_redirect'] ?? home_url( '/#contact' ) ) ) );
+		if ( $name === '' || $service === '' || $timeline === '' || $window === '' || ! $consent ) {
+			$respond( false, __( 'Please complete all required booking fields.', 'waj-portfolio' ), esc_url_raw( (string) ( $_POST['waj_redirect'] ?? home_url( '/#contact' ) ) ) );
 		}
 
-		$payload['name']    = $name;
-		$payload['company'] = $company;
-		$payload['message'] = $message;
+		$payload['name']                      = $name;
+		$payload['first_name']                = $first_name !== '' ? $first_name : $name;
+		$payload['last_name']                 = $last_name;
+		$payload['company']                   = $company;
+		$payload['phone']                     = $phone;
+		$payload['message']                   = $message;
+		$payload['service_interest']          = $service;
+		$payload['project_timeline']          = $timeline;
+		$payload['preferred_meeting_window']  = $window;
+		$payload['preferred_date']            = $pref_date;
+		$payload['consent']                   = true;
 
 		$subject = sprintf(
 			/* translators: %s: sender name */
-			__( '[WAJ Contact] Message from %s', 'waj-portfolio' ),
+			__( '[WAJ Booking] Call request from %s', 'waj-portfolio' ),
 			$name
 		);
-		$body = "New contact request\n\n"
+		$body = "New booking request\n\n"
 			. "Name: {$name}\n"
 			. "Email: {$email}\n"
-			. "Company / role: {$company}\n\n"
-			. "Message:\n{$message}\n\n"
+			. "Phone: {$phone}\n"
+			. "Company / project: {$company}\n"
+			. "Help with: {$service}\n"
+			. "Timeline: {$timeline}\n"
+			. "Meeting window: {$window}\n"
+			. "Preferred date: {$pref_date}\n\n"
+			. "Notes:\n{$message}\n\n"
 			. 'Site: ' . home_url( '/' ) . "\n";
 
-		$ok_msg = __( 'Message sent — I’ll reply soon.', 'waj-portfolio' );
+		$ok_msg = __( 'Request received — I’ll follow up with times.', 'waj-portfolio' );
 	}
 
 	$headers = array(
@@ -452,6 +583,7 @@ function waj_portfolio_handle_form_submit(): void {
 	$stored   = waj_portfolio_store_lead( $payload, $subject, $body );
 	$mailed   = wp_mail( waj_portfolio_form_recipient(), $subject, $body, $headers );
 	$hooked   = waj_portfolio_forward_webhook( $payload );
+	$synced   = ( 'contact' === $form_type ) ? waj_portfolio_sync_booking_to_surecontact( $payload ) : false;
 	$redirect = isset( $_POST['waj_redirect'] ) ? esc_url_raw( wp_unslash( (string) $_POST['waj_redirect'] ) ) : home_url( '/' );
 
 	/**
@@ -465,7 +597,7 @@ function waj_portfolio_handle_form_submit(): void {
 	 */
 	$delivered = (bool) apply_filters(
 		'waj_portfolio_form_delivered',
-		( $stored || $mailed || $hooked ),
+		( $stored || $mailed || $hooked || $synced ),
 		$stored,
 		$mailed,
 		$hooked,
@@ -484,6 +616,57 @@ function waj_portfolio_handle_form_submit(): void {
 }
 add_action( 'wp_ajax_waj_portfolio_submit', 'waj_portfolio_handle_form_submit' );
 add_action( 'wp_ajax_nopriv_waj_portfolio_submit', 'waj_portfolio_handle_form_submit' );
+
+/**
+ * Upsert a booking lead into SureContact via the connected WordPress plugin.
+ *
+ * @param array<string, mixed> $payload Submission data.
+ */
+function waj_portfolio_sync_booking_to_surecontact( array $payload ): bool {
+	if ( ! class_exists( '\SureContact\Contact_Service' ) ) {
+		return false;
+	}
+
+	$email = (string) ( $payload['email'] ?? '' );
+	if ( ! is_email( $email ) ) {
+		return false;
+	}
+
+	$contact_data = array(
+		'primary_fields' => array(
+			'email'      => $email,
+			'first_name' => (string) ( $payload['first_name'] ?? $payload['name'] ?? '' ),
+			'last_name'  => (string) ( $payload['last_name'] ?? '' ),
+			'phone'      => (string) ( $payload['phone'] ?? '' ),
+			'company'    => (string) ( $payload['company'] ?? '' ),
+		),
+		'custom_fields'  => array_filter(
+			array(
+				'f0feb054-bc48-479a-88aa-84f6d2d894d2' => (string) ( $payload['service_interest'] ?? '' ),
+				'4c4a2a20-bd96-423a-96b0-b7f410d76d71' => (string) ( $payload['project_timeline'] ?? '' ),
+				'1708b5d7-df2c-4683-9fcf-c09968e3d8ee' => (string) ( $payload['preferred_meeting_window'] ?? '' ),
+				'28aa64c9-e20d-4dd1-a64d-70de50a02066' => (string) ( $payload['company'] ?? '' ),
+			)
+		),
+		'tag_uuids'      => array( '81e482c9-8ecc-4f3b-9600-8b6b5bd105bb' ),
+		'list_uuids'     => array( 'b82421b3-07b6-4e88-b98b-cc5633373593' ),
+		'metadata'       => array(
+			'source'          => 'waj_portfolio_booking_form',
+			'preferred_date'  => (string) ( $payload['preferred_date'] ?? '' ),
+			'message'         => (string) ( $payload['message'] ?? '' ),
+			'page_url'        => home_url( '/#contact' ),
+		),
+	);
+
+	try {
+		$service = new \SureContact\Contact_Service();
+		$result  = $service->create_contact( $contact_data, 0, array( 'source' => 'waj_portfolio' ) );
+	} catch ( \Throwable $e ) {
+		return false;
+	}
+
+	return ! is_wp_error( $result );
+}
 
 /**
  * Optional JSON POST to CRM / SureContact webhook.
