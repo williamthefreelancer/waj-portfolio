@@ -11,11 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WAJ_PORTFOLIO_VERSION', '1.2.9' );
+define( 'WAJ_PORTFOLIO_VERSION', '1.3.0' );
 define( 'WAJ_PORTFOLIO_DIR', get_template_directory() );
 define( 'WAJ_PORTFOLIO_URI', get_template_directory_uri() );
 
 require_once WAJ_PORTFOLIO_DIR . '/inc/forms.php';
+require_once WAJ_PORTFOLIO_DIR . '/inc/broadcast.php';
 
 /**
  * One-pager section anchors used by nav, CTAs, and footer links.
