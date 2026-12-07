@@ -138,6 +138,15 @@
 					i18n.error ||
 					'Something went wrong. Please try again.';
 
+				const redirect =
+					(data && data.data && typeof data.data.redirect === 'string' && data.data.redirect) ||
+					'';
+
+				if (ok && redirect) {
+					window.location.assign(redirect);
+					return;
+				}
+
 				showStatus(form, message, ok);
 				if (ok) {
 					form.reset();

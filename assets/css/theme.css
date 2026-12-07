@@ -1056,6 +1056,103 @@ body {
 	}
 }
 
+/* Booking thank-you (post-submit Meet + phone) */
+.waj-booking-thanks {
+	width: min(42rem, 100%);
+	margin-inline: auto;
+	padding-inline: var(--waj-content-gutter);
+}
+
+.waj-booking-thanks h1 {
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-size: clamp(1.65rem, 1.1rem + 1.6vw, 2.35rem);
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	margin: 0 0 0.85rem;
+}
+
+.waj-booking-thanks__lead {
+	color: var(--wp--preset--color--muted, #6B645A);
+	margin: 0 0 1.75rem;
+	max-width: 36rem;
+}
+
+.waj-booking-thanks__phone {
+	margin: 0 0 2rem;
+	padding: 1.15rem 0 1.35rem;
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 12%, transparent);
+	border-bottom: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 12%, transparent);
+}
+
+.waj-booking-thanks__phone-label {
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-size: 0.8rem;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--wp--preset--color--muted, #6B645A);
+	margin: 0 0 0.35rem;
+}
+
+.waj-booking-thanks__phone-number {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-size: clamp(1.45rem, 1.1rem + 1.2vw, 1.85rem);
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+
+.waj-booking-thanks__phone-number a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.waj-booking-thanks__phone-number a:hover,
+.waj-booking-thanks__phone-number a:focus-visible {
+	color: var(--wp--preset--color--accent, #254D45);
+}
+
+.waj-booking-thanks__phone-note {
+	margin: 0.4rem 0 0;
+	font-size: 0.95rem;
+	color: var(--wp--preset--color--muted, #6B645A);
+}
+
+.waj-booking-thanks__calendar-title {
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-size: 1.15rem;
+	margin: 0 0 0.5rem;
+}
+
+.waj-booking-thanks__calendar--pending {
+	padding: 1.25rem 0 0.5rem;
+}
+
+.waj-booking-thanks__embed {
+	margin: 1rem 0;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 14%, transparent);
+	background: var(--wp--preset--color--surface, #E8E0D5);
+	overflow: hidden;
+	min-height: 36rem;
+}
+
+.waj-booking-thanks__embed iframe {
+	display: block;
+	width: 100%;
+	min-height: 36rem;
+	height: 640px;
+	border: 0;
+	background: #fff;
+}
+
+.waj-booking-thanks__back {
+	margin: 2rem 0 0;
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+}
+
+.waj-booking-thanks__back a {
+	text-decoration: none;
+}
+
 /* Mobile: keep brand dominant; tighten hero copy air */
 @media (max-width: 781px) {
 	.waj-hero {

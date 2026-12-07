@@ -338,7 +338,7 @@ function waj_portfolio_render_contact_form(): void {
 		<input type="hidden" name="action" value="waj_portfolio_submit" />
 		<input type="hidden" name="form_type" value="contact" />
 		<input type="hidden" name="waj_nonce" value="<?php echo esc_attr( $nonce ); ?>" />
-		<input type="hidden" name="waj_redirect" value="<?php echo esc_url( home_url( '/#contact' ) ); ?>" />
+		<input type="hidden" name="waj_redirect" value="<?php echo esc_url( function_exists( 'waj_portfolio_thank_you_url' ) ? waj_portfolio_thank_you_url() : home_url( '/thank-you/' ) ); ?>" />
 		<p class="waj-hp" aria-hidden="true">
 			<label>
 				<?php esc_html_e( 'Leave blank', 'waj-portfolio' ); ?>
@@ -449,15 +449,24 @@ function waj_portfolio_handle_form_submit(): void {
 
 	$respond = static function ( bool $ok, string $message, string $redirect = '' ) use ( $is_ajax ): void {
 		if ( $is_ajax ) {
+			$payload = array( 'message' => $message );
+			if ( $ok && $redirect !== '' ) {
+				$payload['redirect'] = $redirect;
+			}
 			if ( $ok ) {
-				wp_send_json_success( array( 'message' => $message ) );
+				wp_send_json_success( $payload );
 			}
 			wp_send_json_error( array( 'message' => $message ), 400 );
 		}
 
 		$target = $redirect !== '' ? $redirect : home_url( '/' );
-		$flag   = $ok ? 'waj_ok' : 'waj_err';
-		$url    = add_query_arg(
+		// Booking thank-you page already shows confirmation — skip flash query args.
+		if ( $ok && $redirect !== '' && function_exists( 'waj_portfolio_thank_you_url' ) && untrailingslashit( $redirect ) === untrailingslashit( waj_portfolio_thank_you_url() ) ) {
+			wp_safe_redirect( $redirect );
+			exit;
+		}
+		$flag = $ok ? 'waj_ok' : 'waj_err';
+		$url  = add_query_arg(
 			array(
 				$flag      => rawurlencode( $message ),
 				'waj_form' => sanitize_key( (string) ( $_POST['form_type'] ?? '' ) ),
@@ -572,7 +581,7 @@ function waj_portfolio_handle_form_submit(): void {
 			. "Notes:\n{$message}\n\n"
 			. 'Site: ' . home_url( '/' ) . "\n";
 
-		$ok_msg = __( 'Request received — I’ll follow up with times.', 'waj-portfolio' );
+		$ok_msg = __( 'Request received — next, pick a Meet time.', 'waj-portfolio' );
 	}
 
 	$headers = array(
@@ -590,6 +599,9 @@ function waj_portfolio_handle_form_submit(): void {
 		$synced = waj_portfolio_sync_newsletter_to_surecontact( $payload );
 	}
 	$redirect = isset( $_POST['waj_redirect'] ) ? esc_url_raw( wp_unslash( (string) $_POST['waj_redirect'] ) ) : home_url( '/' );
+	if ( 'contact' === $form_type && function_exists( 'waj_portfolio_thank_you_url' ) ) {
+		$redirect = waj_portfolio_thank_you_url();
+	}
 
 	/**
 	 * Filter whether a submission counts as delivered.
