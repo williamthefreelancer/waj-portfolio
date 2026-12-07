@@ -1067,6 +1067,48 @@ body {
 	width: min(34rem, 100%);
 }
 
+.waj-thanks-intake,
+.waj-thanks-broadcast {
+	margin: 2rem 0;
+	padding-top: 1.5rem;
+	border-top: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 12%, transparent);
+}
+
+.waj-thanks-intake-form {
+	display: grid;
+	gap: 0.85rem;
+	max-width: 34rem;
+}
+
+.waj-thanks-intake-form select {
+	box-sizing: border-box;
+	width: 100%;
+	padding: 0.75rem 0.9rem;
+	border: 1px solid color-mix(in srgb, var(--wp--preset--color--ink, #1A1814) 18%, transparent);
+	border-radius: 2px;
+	background: var(--wp--preset--color--white, #fff);
+	font: inherit;
+}
+
+.waj-thanks-broadcast__btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.9rem 1.4rem;
+	border-radius: 2px;
+	background: var(--wp--preset--color--accent, #254D45);
+	color: var(--wp--preset--color--accent-contrast, #F6F1EB) !important;
+	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
+	font-weight: 600;
+	font-size: 0.95rem;
+	text-decoration: none !important;
+}
+
+.waj-thanks-broadcast__btn:hover,
+.waj-thanks-broadcast__btn:focus-visible {
+	filter: brightness(1.08);
+}
+
 .waj-booking-thanks h1 {
 	font-family: var(--wp--preset--font-family--syne, Syne, sans-serif);
 	font-size: clamp(1.65rem, 1.1rem + 1.6vw, 2.35rem);

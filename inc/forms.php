@@ -487,7 +487,7 @@ function waj_portfolio_handle_form_submit(): void {
 	}
 
 	$form_type = sanitize_key( (string) ( $_POST['form_type'] ?? '' ) );
-	if ( ! in_array( $form_type, array( 'newsletter', 'contact' ), true ) ) {
+	if ( ! in_array( $form_type, array( 'newsletter', 'contact', 'intake' ), true ) ) {
 		$respond( false, __( 'Unknown form.', 'waj-portfolio' ) );
 	}
 
@@ -532,6 +532,42 @@ function waj_portfolio_handle_form_submit(): void {
 			. 'Site: ' . home_url( '/' ) . "\n";
 
 		$ok_msg = __( 'Got it — focused tips are on the way.', 'waj-portfolio' );
+	} elseif ( 'intake' === $form_type ) {
+		$first_name = isset( $_POST['first_name'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['first_name'] ) ) : '';
+		$company    = isset( $_POST['company'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['company'] ) ) : '';
+		$service    = isset( $_POST['service_interest'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['service_interest'] ) ) : '';
+		$stall      = isset( $_POST['traffic_stall'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['traffic_stall'] ) ) : '';
+		$week       = isset( $_POST['strong_week'] ) ? sanitize_textarea_field( wp_unslash( (string) $_POST['strong_week'] ) ) : '';
+		$priority   = isset( $_POST['meet_priority'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['meet_priority'] ) ) : '';
+
+		if ( $stall === '' || $week === '' || $priority === '' ) {
+			$respond( false, __( 'Please answer all three questions.', 'waj-portfolio' ), esc_url_raw( (string) ( $_POST['waj_redirect'] ?? home_url( '/thank-you/' ) ) ) );
+		}
+
+		$payload['first_name']       = $first_name;
+		$payload['name']             = $first_name;
+		$payload['company']          = $company;
+		$payload['service_interest'] = $service;
+		$payload['traffic_stall']    = $stall;
+		$payload['strong_week']      = $week;
+		$payload['meet_priority']    = $priority;
+
+		$subject = sprintf(
+			/* translators: %s: email or name */
+			__( '[WAJ Intake] Questionnaire from %s', 'waj-portfolio' ),
+			$first_name !== '' ? $first_name : $email
+		);
+		$body = "Thank-you questionnaire\n\n"
+			. "Name: {$first_name}\n"
+			. "Email: {$email}\n"
+			. "Company: {$company}\n"
+			. "Service interest: {$service}\n"
+			. "Traffic stall: {$stall}\n"
+			. "Meet priority: {$priority}\n\n"
+			. "Strong week:\n{$week}\n\n"
+			. 'Site: ' . home_url( '/' ) . "\n";
+
+		$ok_msg = __( 'Answers saved — thanks.', 'waj-portfolio' );
 	} else {
 		$first_name = isset( $_POST['first_name'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['first_name'] ) ) : '';
 		$last_name  = isset( $_POST['last_name'] ) ? sanitize_text_field( wp_unslash( (string) $_POST['last_name'] ) ) : '';
@@ -552,17 +588,17 @@ function waj_portfolio_handle_form_submit(): void {
 			$respond( false, __( 'Please complete all required booking fields.', 'waj-portfolio' ), esc_url_raw( (string) ( $_POST['waj_redirect'] ?? home_url( '/#contact' ) ) ) );
 		}
 
-		$payload['name']                      = $name;
-		$payload['first_name']                = $first_name !== '' ? $first_name : $name;
-		$payload['last_name']                 = $last_name;
-		$payload['company']                   = $company;
-		$payload['phone']                     = $phone;
-		$payload['message']                   = $message;
-		$payload['service_interest']          = $service;
-		$payload['project_timeline']          = $timeline;
-		$payload['preferred_meeting_window']  = $window;
-		$payload['preferred_date']            = $pref_date;
-		$payload['consent']                   = true;
+		$payload['name']                     = $name;
+		$payload['first_name']               = $first_name !== '' ? $first_name : $name;
+		$payload['last_name']                = $last_name;
+		$payload['company']                  = $company;
+		$payload['phone']                    = $phone;
+		$payload['message']                  = $message;
+		$payload['service_interest']         = $service;
+		$payload['project_timeline']         = $timeline;
+		$payload['preferred_meeting_window'] = $window;
+		$payload['preferred_date']           = $pref_date;
+		$payload['consent']                  = true;
 
 		$subject = sprintf(
 			/* translators: %s: sender name */
@@ -597,10 +633,22 @@ function waj_portfolio_handle_form_submit(): void {
 		$synced = waj_portfolio_sync_booking_to_surecontact( $payload );
 	} elseif ( 'newsletter' === $form_type ) {
 		$synced = waj_portfolio_sync_newsletter_to_surecontact( $payload );
+	} elseif ( 'intake' === $form_type ) {
+		$synced = waj_portfolio_sync_intake_to_surecontact( $payload );
 	}
 	$redirect = isset( $_POST['waj_redirect'] ) ? esc_url_raw( wp_unslash( (string) $_POST['waj_redirect'] ) ) : home_url( '/' );
 	if ( 'contact' === $form_type && function_exists( 'waj_portfolio_thank_you_url' ) ) {
-		$redirect = waj_portfolio_thank_you_url();
+		$redirect = add_query_arg(
+			array_filter(
+				array(
+					'first'   => (string) ( $payload['first_name'] ?? '' ),
+					'company' => (string) ( $payload['company'] ?? '' ),
+					'service' => (string) ( $payload['service_interest'] ?? '' ),
+					'email'   => (string) ( $payload['email'] ?? '' ),
+				)
+			),
+			waj_portfolio_thank_you_url()
+		);
 	}
 
 	/**
@@ -679,6 +727,55 @@ function waj_portfolio_sync_booking_to_surecontact( array $payload ): bool {
 			'preferred_date' => (string) ( $payload['preferred_date'] ?? '' ),
 			'message'        => (string) ( $payload['message'] ?? '' ),
 			'page_url'       => home_url( '/#contact' ),
+		),
+	);
+
+	try {
+		$service = new \SureContact\Contact_Service();
+		$result  = $service->create_contact( $contact_data, 0, array( 'source' => 'waj_portfolio' ) );
+	} catch ( \Throwable $e ) {
+		return false;
+	}
+
+	return ! is_wp_error( $result );
+}
+
+/**
+ * Upsert thank-you questionnaire answers onto the SureContact lead.
+ *
+ * @param array<string, mixed> $payload Intake payload.
+ */
+function waj_portfolio_sync_intake_to_surecontact( array $payload ): bool {
+	if ( ! class_exists( '\SureContact\Contact_Service' ) ) {
+		return false;
+	}
+
+	$email = (string) ( $payload['email'] ?? '' );
+	if ( ! is_email( $email ) ) {
+		return false;
+	}
+
+	$contact_data = array(
+		'primary_fields' => array(
+			'email'      => $email,
+			'first_name' => (string) ( $payload['first_name'] ?? $payload['name'] ?? '' ),
+			'company'    => (string) ( $payload['company'] ?? '' ),
+		),
+		'custom_fields'  => array_filter(
+			array(
+				'f0feb054-bc48-479a-88aa-84f6d2d894d2' => (string) ( $payload['service_interest'] ?? '' ),
+				'1708b5d7-df2c-4683-9fcf-c09968e3d8ee' => (string) ( $payload['meet_priority'] ?? '' ),
+				'28aa64c9-e20d-4dd1-a64d-70de50a02066' => (string) ( $payload['company'] ?? '' ),
+			)
+		),
+		'tag_uuids'      => array( '81e482c9-8ecc-4f3b-9600-8b6b5bd105bb' ),
+		'list_uuids'     => array( waj_portfolio_surecontact_booking_list_uuid() ),
+		'metadata'       => array(
+			'source'        => 'waj_portfolio_thanks_intake',
+			'traffic_stall' => (string) ( $payload['traffic_stall'] ?? '' ),
+			'strong_week'   => (string) ( $payload['strong_week'] ?? '' ),
+			'meet_priority' => (string) ( $payload['meet_priority'] ?? '' ),
+			'page_url'      => home_url( '/thank-you/' ),
 		),
 	);
 
