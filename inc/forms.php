@@ -274,7 +274,7 @@ function waj_portfolio_render_newsletter_form(): void {
 		</label>
 		<button type="submit"><?php esc_html_e( 'Send me the tips', 'waj-portfolio' ); ?></button>
 		<p class="waj-form-status" role="status" aria-live="polite" hidden></p>
-		<p class="waj-form-note"><?php esc_html_e( 'Submissions email you directly. Add a SureContact shortcode or webhook under Appearance → Customize → WAJ Forms when ready.', 'waj-portfolio' ); ?></p>
+		<p class="waj-form-note"><?php esc_html_e( 'Submissions sync into SureContact (Booking Inquiries) and email you directly.', 'waj-portfolio' ); ?></p>
 	</form>
 	<?php
 }
@@ -580,10 +580,15 @@ function waj_portfolio_handle_form_submit(): void {
 		'Reply-To: ' . $email,
 	);
 
-	$stored   = waj_portfolio_store_lead( $payload, $subject, $body );
-	$mailed   = wp_mail( waj_portfolio_form_recipient(), $subject, $body, $headers );
-	$hooked   = waj_portfolio_forward_webhook( $payload );
-	$synced   = ( 'contact' === $form_type ) ? waj_portfolio_sync_booking_to_surecontact( $payload ) : false;
+	$stored = waj_portfolio_store_lead( $payload, $subject, $body );
+	$mailed = wp_mail( waj_portfolio_form_recipient(), $subject, $body, $headers );
+	$hooked = waj_portfolio_forward_webhook( $payload );
+	$synced = false;
+	if ( 'contact' === $form_type ) {
+		$synced = waj_portfolio_sync_booking_to_surecontact( $payload );
+	} elseif ( 'newsletter' === $form_type ) {
+		$synced = waj_portfolio_sync_newsletter_to_surecontact( $payload );
+	}
 	$redirect = isset( $_POST['waj_redirect'] ) ? esc_url_raw( wp_unslash( (string) $_POST['waj_redirect'] ) ) : home_url( '/' );
 
 	/**
@@ -618,6 +623,13 @@ add_action( 'wp_ajax_waj_portfolio_submit', 'waj_portfolio_handle_form_submit' )
 add_action( 'wp_ajax_nopriv_waj_portfolio_submit', 'waj_portfolio_handle_form_submit' );
 
 /**
+ * Booking Inquiries list UUID (SureContact).
+ */
+function waj_portfolio_surecontact_booking_list_uuid(): string {
+	return 'b82421b3-07b6-4e88-b98b-cc5633373593';
+}
+
+/**
  * Upsert a booking lead into SureContact via the connected WordPress plugin.
  *
  * @param array<string, mixed> $payload Submission data.
@@ -649,12 +661,61 @@ function waj_portfolio_sync_booking_to_surecontact( array $payload ): bool {
 			)
 		),
 		'tag_uuids'      => array( '81e482c9-8ecc-4f3b-9600-8b6b5bd105bb' ),
-		'list_uuids'     => array( 'b82421b3-07b6-4e88-b98b-cc5633373593' ),
+		'list_uuids'     => array( waj_portfolio_surecontact_booking_list_uuid() ),
 		'metadata'       => array(
-			'source'          => 'waj_portfolio_booking_form',
-			'preferred_date'  => (string) ( $payload['preferred_date'] ?? '' ),
-			'message'         => (string) ( $payload['message'] ?? '' ),
-			'page_url'        => home_url( '/#contact' ),
+			'source'         => 'waj_portfolio_booking_form',
+			'preferred_date' => (string) ( $payload['preferred_date'] ?? '' ),
+			'message'        => (string) ( $payload['message'] ?? '' ),
+			'page_url'       => home_url( '/#contact' ),
+		),
+	);
+
+	try {
+		$service = new \SureContact\Contact_Service();
+		$result  = $service->create_contact( $contact_data, 0, array( 'source' => 'waj_portfolio' ) );
+	} catch ( \Throwable $e ) {
+		return false;
+	}
+
+	return ! is_wp_error( $result );
+}
+
+/**
+ * Upsert a newsletter tip request into SureContact (Booking Inquiries list).
+ *
+ * @param array<string, mixed> $payload Submission data.
+ */
+function waj_portfolio_sync_newsletter_to_surecontact( array $payload ): bool {
+	if ( ! class_exists( '\SureContact\Contact_Service' ) ) {
+		return false;
+	}
+
+	$email = (string) ( $payload['email'] ?? '' );
+	if ( ! is_email( $email ) ) {
+		return false;
+	}
+
+	$industry = (string) ( $payload['industry'] ?? '' );
+	$service  = (string) ( $payload['service'] ?? '' );
+
+	$contact_data = array(
+		'primary_fields' => array(
+			'email'   => $email,
+			'company' => $service,
+		),
+		'custom_fields'  => array_filter(
+			array(
+				'0c4d2a1d-9b90-4e7c-89d4-b4eb04b7eda6' => $industry,
+				'fd4f11b5-2f50-4609-acb3-7d8fd143d414' => $service,
+			)
+		),
+		'tag_uuids'      => array( 'a6203d3a-3259-4bb7-a908-1940d2bdbb75' ), // Newsletter Tip Request.
+		'list_uuids'     => array( waj_portfolio_surecontact_booking_list_uuid() ),
+		'metadata'       => array(
+			'source'   => 'waj_portfolio_newsletter_form',
+			'industry' => $industry,
+			'service'  => $service,
+			'page_url' => home_url( '/#newsletter' ),
 		),
 	);
 
